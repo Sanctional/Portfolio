@@ -767,6 +767,212 @@ phase's write-up — Ivan gave explicit go-ahead before pausing for the night.
 
 ---
 
+## Phase 24 — Case Studies Rebuilt on Real Coursework, Section-Wide Consistency Pass (2026-09-09 – 2026-09-10)
+
+New session. Two threads: (1) replacing the Team Axis case studies with verified Specialist
+Diploma in Data Science coursework, and (2) a round of design-consistency fixes across
+Projects, Case Studies (metrics grid), and About, prompted by Ivan's live review. **Nothing
+in this phase has been pushed — still sitting local-only on top of Phase 23.**
+
+**Coursework extraction (cross-session, via the school laptop's "Laptop Assistant" session):**
+- First pass: asked Laptop Assistant to search the SP Diploma vault and write one consolidated
+  Markdown extraction (module list, tools, datasets, real numbers, chart types, "genuinely
+  interesting narrative moments" — bugs caught, self-corrections). Confirmed scope: First
+  Semester only (IT8701 Introduction to Programming for Data Science, MS9001 Introduction to
+  Statistics for Data Science), no Semester 2 folder exists yet. Also picked up a separate
+  self-directed practice repo, `data-coursework-upload`, already public at
+  `github.com/Sanctional/data-coursework`.
+- Flagged one real risk during extraction: CA2 (40% of grade) showed as "self-reflection/
+  declaration not started" in its own process log as of 2026-08-07, past the 17 Aug deadline.
+  Re-checked directly against file timestamps rather than asking Ivan — confirmed a submission
+  zip with all 11 required files was built 2026-08-11, 6 days before deadline. Resolved, not
+  an open risk.
+- Second pass, after Ivan asked for the actual files (not just the summary) and hit a
+  permission prompt on the school-laptop session (correctly surfaced to Ivan there rather than
+  worked around): received full notebook transcripts (images stripped, code/markdown/text
+  output kept) for all 3 CA1 notebooks and the CA2 notebook, plus verbatim submitted text for
+  both MS9001 assignments and the full MS9001 Assignment 2 process log. Saved to
+  `Learning/_coursework-transfer-temp/` (temp holding folder, deleted after use — see below).
+- This resolved 2 of the original extraction's open ambiguities: CA1's exact chart-type
+  inventory (confirmed 8 charts / 6 distinct types: bar, pie, line, histogram, boxplot,
+  scatter) and gave enough raw detail to write case studies with confidence in the real numbers.
+
+**Case studies section — rebuilt, then partially reverted per Ivan's direction:**
+- First pass: replaced all 4 Team Axis cards outright with 4 new coursework cards (CA1, CA2,
+  MS9001 A1, MS9001 A2 each standalone).
+- Ivan's correction: Team Axis is real work experience and should stay — merge, not delete.
+  Rebuilt as: **Audit Scheduling & Compliance Tracking** (merges the old Auditor
+  Scheduling + Audit Tracking cards) and **Data Cleaning & Operations Reporting Workflow**
+  (merges the old Data Cleaning + Operations Reporting cards) — both keep their original
+  before/after compare-bar visuals. Coursework side: **HDB Housing Market: Analysis & Price
+  Hypothesis Test** merges CA1 and MS9001 A2 (they legitimately share one dataset — MS9001 A2
+  reused CA1's BTO pricing CSV with lecturer approval), plus standalone **Singapore Workforce
+  & Employment Analysis** (CA2) and **Telecom Customer Churn: Exploratory Data Analysis**
+  (MS9001 A1). Net: 2 Strategym + 2 merged Team Axis + 3 coursework = **7 case studies**.
+- Every coursework card's eyebrow tag explicitly says "COURSEWORK" (e.g. "COURSEWORK ·
+  HOUSING MARKET ANALYSIS") — Ivan was explicit that blending coursework and paid/real work
+  language dilutes the actual professional-experience signal, so the distinction had to be
+  visually unmissable, not just implied by section order. Section subtitle rewritten to state
+  the same split in prose.
+- CA1 was originally a *group* assignment (with a named partner). Confirmed with Ivan
+  explicitly before writing it up as solo work — he did the analysis himself despite the
+  official group framing. Documented here in case the authorship question resurfaces.
+- Card copy went through a length pass: initial coursework card metric-labels/blurbs were
+  noticeably longer than the site's established terse style (10-13 words vs. 3-8), which is
+  what caused the next fix below to be needed in the first place. Trimmed all of them to match.
+
+**Case studies grid — 2 col → 3 col, then a genuine stretched-text bug:**
+- Changed `.io-cases` from 2 to 3 columns (with 2-col/1-col breakpoints at 1080px/880px,
+  matching the pattern already used for `.io-skills--triple`) per Ivan's request.
+- Ivan flagged the narrower 3-col cards as "too compacted... longish" — root cause wasn't the
+  column count itself, it was that several new cards' teaser text was simply longer than the
+  site's norm. Fixed by trimming (see above), not by reverting the column count.
+
+**`localhost` in the browser tool — root cause found (session-durable issue):** repeated
+"Frame with ID 0 is showing error page" failures loading any `localhost` URL, while external
+sites loaded fine, turned out to be because the Chrome automation tool was connected to the
+**wrong browser** — 2 browsers are linked to Ivan's account (a macOS one, the school laptop;
+and the Windows one, this desktop), and the session had defaulted to the macOS one, which
+obviously can't reach a server bound to this desktop. Fixed via `list_connected_browsers` +
+explicit `select_browser` on the Windows device. **Lasting note for future sessions:** always
+verify which browser is selected before assuming a `localhost` preview failure is a server or
+markup problem — check this first if `localhost` fails but external URLs succeed.
+
+**Browser CSS caching — also session-durable:** separately from the above, this browser
+appears to cache `styles.css` aggressively even across the local server being restarted on a
+new port. A plain re-navigate is not enough to see a CSS-only edit — confirmed via
+`document.styleSheets` that a stale rule was still being applied — and only a real hard reload
+(Ctrl+Shift+R) picks up the change. **Always hard-reload after a CSS-only edit before
+screenshotting**, don't trust a plain navigate.
+
+**Projects section — inconsistency fix (reverted an over-clever fix, fixed the real cause):**
+- Card 07 ("Podcast Interviewing & Production") used a special `.io-project--wide` variant —
+  spans 2 grid columns, internal 2-column layout, a 5-item checklist instead of a blurb — while
+  every other project card used the plain single-column blurb+tools template. This made row 2
+  (cards 05/06/07 sharing a grid row) stretch 05 and 06 to match 07's height, leaving large
+  dead space inside them.
+- First fix attempt: `align-items: start` on `.io-projects` so cards size to their own content
+  instead of stretching. Technically correct, but Ivan's read was that this made the section
+  look *inconsistent* rather than *fixed* — a valid different diagnosis: the real problem was
+  card 07 having a fundamentally different template, not the stretching per se.
+  **Reverted the alignment fix** and instead rewrote card 07 as a normal `.io-project` card
+  (title + blurb + 4 tool pills, no wide-span, no checklist) so every card in the section now
+  shares one template — with default stretch behavior restored, this reads as consistent by
+  construction rather than needing a layout workaround. Removed the now-dead
+  `.io-project--wide` / `.io-project__wide-grid` / `.io-project__wide-col` /
+  `.io-project__list.io-impact` CSS.
+
+**Metrics grid ("By the numbers") — 5×2 with dead slots → clean 4×2:** 8 metric tiles were on
+`grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))`, which resolves to 5 columns at
+this site's container width — filling row 1 (5 tiles) and leaving row 2 with 3 tiles and 2
+empty slots. Changed to a fixed `repeat(4, 1fr)` (2 clean rows of 4), with explicit 2-col/1-col
+breakpoints at 860px/480px since a fixed column count needs its own responsive fallback
+(auto-fit provided that automatically before).
+
+**About section — 3 fixes from Ivan's own read of the copy:**
+1. Opening paragraph was a generic job-title/buzzword list ("working across Data Operations
+   and Operations Analyst work... programme coordination, workflow optimisation...") that
+   didn't say anything the Strategym and police-leadership paragraphs after it didn't already
+   say better. Rewrote it to state an actual thesis (turns messy processes into reliable
+   systems, now pointing that at data) instead of restating job functions — and per a follow-up
+   request, in first person ("I'm an operations professional...") to match the rest of the
+   section's voice, not third person.
+2. `hyphens: auto` on `.io-about__copy p` (added in Phase 22 to fix ragged-right text after
+   justifying) was hyphen-breaking ordinary words mid-word at the line wrap (e.g.
+   "automa-tion"). Changed to `hyphens: none` — the justify/inter-word-spacing still handles
+   the ragged-right issue on its own without needing hyphenation.
+3. Trimmed a redundant tool/use-case list from the "day to day" paragraph that was just
+   re-listing things the Strategym and police-leadership paragraphs already covered.
+4. Removed the "— Ivan Ong" signature line under the About copy entirely, per Ivan's own
+   read: cramped against the timeline below it, and redundant on a site he already owns.
+   Deleted the now-unused `.io-about__sig` CSS rule along with it.
+
+**Career timeline — new hover-popover feature:** added a brief description to each of the 4
+timeline nodes (Retail & Service Roles, National Service Inspector, Operations Programme
+Coordinator, Operations Manager), shown on hover/keyboard-focus and hidden on mouse-away.
+Deliberately reused the *exact* pattern already built for the Skills section hover cards
+(`.io-skill__popover`'s opacity/transform/pointer-events technique, arrow pseudo-element, and
+the same touch-device fallback that makes it a static always-visible block under 720px) rather
+than inventing a new interaction — added as a parallel `.io-timeline__popover` class so the
+Skills component's CSS namespace stays untouched. Positioned above each node, anchored to that
+node's own box width (`left:0; right:0`) so it can't overflow the container at either end of
+the row — verified the first and last nodes both stay fully on-screen.
+
+**Housekeeping:** deleted `Learning/_coursework-transfer-temp/` (the temp holding folder for
+the raw coursework transcripts) once its content had been folded into the case studies —
+Ivan's own instruction was to delete it after use. The facts that matter (real numbers, chart
+types, process-log narrative beats) are preserved in the case study copy itself and in this
+log, not only in those now-deleted files.
+
+**Still open:** the two stray untracked council files from 15 Jun 2026
+(`council-report-2026-06-15.html` / `.md`) are still sitting untracked in the repo, unrelated
+to any work this phase — unaddressed, no context on whether Ivan wants them committed or
+removed.
+
+---
+
+## Phase 25 — Grain Texture Pass + Real GitHub Proof on Coursework Case Studies (2026-09-11)
+
+New session (renamed "Portfolio Website" via `/rename`, so it now shows as that in Remote
+Control instead of a changing auto-generated name — no functional change to the site, just a
+Claude Code session-naming note for future reference).
+
+**Research-grounded visual pass.** Ivan asked for a web search on what would make the site
+read as more professional, not just another design tweak on request. Findings applied against
+the actual current site (not generic advice): case studies were already specific and
+well-organised, hover interactions already sophisticated — but (1) nothing let a recruiter
+click into something real, and (2) flat gradient backgrounds read as slightly generic compared
+to sites "built dark from the ground up." Both were fixed this phase.
+
+**Grain texture overlay:** added a fixed-viewport film-grain layer (`body::after`) — a pure-CSS
+SVG fractal-noise data URI (`feTurbulence`), `opacity: 0.035`, `mix-blend-mode: overlay`,
+`pointer-events: none`, `z-index: 9999` so it sits above every section (including modals)
+without ever intercepting a click. Deliberately barely-there by design — verified via computed
+styles and a click-through test rather than trusting a screenshot, since JPEG compression
+destroys exactly this kind of fine noise and a screenshot wouldn't show whether it was actually
+working.
+
+**Real GitHub proof for the coursework case studies.** The research's single strongest finding:
+recruiters want to click into a live notebook, not just read a description. Reused Tuesday's
+extraction work (Phase 24) — the real notebooks already existed on the school laptop.
+- New public repo: `github.com/Sanctional/data-science-case-studies` — Ivan's own call, made
+  when asked: the big graded deliverables (CA1, CA2, both MS9001 assignments) get a dedicated,
+  polished repo; the casual Python/NumPy practice work stays in the existing
+  `data-coursework-upload` repo, which explicitly frames itself as informal practice and would
+  have undercut the "this is real work" effect.
+- Built via a cross-session request to the school-laptop session (which had gone offline and
+  reconnected mid-task under a fresh auto-generated name, `ivan-laptop-keen-corbato` — the
+  same "sessions aren't stable identities, names are" issue as Laptop Assistant earlier).
+  4 folders: `ca1-hdb-housing-market-analysis`, `ca2-workforce-employment-analysis`,
+  `customer-churn-eda`, `bto-price-hypothesis-test` (module-code prefixes dropped from the
+  last two per Ivan's anonymization instruction below — MS9001 is a searchable module code).
+- **Anonymization, per Ivan's explicit instruction mid-task:** no student ID, lecturer name,
+  class designation, module code, institution name, or Declaration of Academic Integrity / AI-
+  disclosure content anywhere in the repo — READMEs, filenames, or notebook content. The
+  laptop session verified this with a full-repo grep before the initial commit, and separately
+  caught and scrubbed one thing outside the original ask: a notebook's raw stdout output had
+  leaked a local file path containing a personal folder name. Independently re-verified from
+  this end afterward — fetched the live repo and one README directly rather than trusting the
+  report at face value; confirmed clean.
+- Added "View on GitHub" links (external-link icon, opens in a new tab) to all 3 coursework
+  case-study modals: HDB gets two links (it's the CA1 + BTO-hypothesis-test merge from Phase
+  24, so both source folders), Workforce and Churn get one each. Styled by reusing the
+  existing `.io-case__more` link treatment rather than inventing a new visual language.
+
+**Environment note, for future sessions:** a fresh session's browser-tool connection doesn't
+carry over which of the linked Chrome browsers was selected last time — `list_connected_browsers`
+came back showing only the macOS one again this session, same issue as before, same fix
+(`select_browser` on the Windows device). Didn't chase it down this time since the change was
+independently verified another way (structural check + live WebFetch against the real GitHub
+URLs) — but it's still worth checking early in any new session doing local-preview work.
+
+Verified: structural check that all 4 GitHub URLs are correctly placed in the right modals,
+plus a live fetch confirming the repo is public with all 4 folders and that anonymization
+actually held up under an independent check, not just the report. Not pushed until Ivan
+reviewed and explicitly said so — see push decision below.
+
+---
+
 ## Architectural Decisions to Preserve
 
 - GSAP owns all card `transform` — never add CSS `transform` on `.io-case:hover` or `.io-project:hover`; it will conflict with GSAP's `y` property
