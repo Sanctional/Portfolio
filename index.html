@@ -298,7 +298,7 @@
             <span class="io-eyebrow io-eyebrow--accent io-section__num">Selected work</span>
           </div>
           <h2 class="io-section__title">Case studies.</h2>
-          <p class="io-section__sub">Automation work from Strategym (2026–present), followed by prior operations work. Each study is anonymised — numbers are estimates, not absolute claims.</p>
+          <p class="io-section__sub">Automation, scheduling, and reporting work from Strategym and prior operations roles (2024–present) — anonymised, numbers are estimates — followed by coursework from the Specialist Diploma in Data Science at Singapore Polytechnic, marked as coursework below, using real public datasets with exact figures.</p>
         </div>
 
         <div class="io-cases">
@@ -421,113 +421,63 @@
           </div>
           <!-- ╚═══ /dashboard ═══════════════════════════════════════════ -->
 
-          <!-- ╔═══ PROJECT BLOCK: scheduling ════════════════════════════
-               To add a new case study: copy one block (card + modal),
-               change the slug in data-modal / id, and edit the content.
-               The "01 /" number is printed automatically — do not type it.
-               ═══════════════════════════════════════════════════════════ -->
-          <article class="io-case" data-modal="modal-scheduling">
+          <!-- ══════ RESTRUCTURED (per Ivan's direction) ══════
+               Team Axis work restored (real work experience, kept) but merged: the 4
+               original cards collapse into 2. Coursework HDB analysis + BTO hypothesis
+               test merged into 1 (same underlying dataset). Every coursework card's tag
+               line explicitly says "COURSEWORK" so it never reads as blended with
+               professional work experience. Net: 2 Strategym + 2 merged Team Axis +
+               3 coursework = 7 case studies. Still local-only, draft.
+               ═══════════════════════════════════════════════════════════════ -->
+
+          <!-- ╔═══ PROJECT BLOCK: audit ═════════════════════════════════ -->
+          <article class="io-case" data-modal="modal-audit">
             <div class="io-case__eyebrow">
               <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
-              <span class="io-mono io-case__tag">· WORKFLOW · SCHEDULING</span>
+              <span class="io-mono io-case__tag">· SCHEDULING · COMPLIANCE</span>
             </div>
-            <h3 class="io-case__title">Auditor Scheduling &amp; Data Integration</h3>
+            <h3 class="io-case__title">Audit Scheduling &amp; Compliance Tracking</h3>
             <div class="io-case__metric">
-              <span class="io-case__metric-num">20%</span>
-              <span class="io-case__metric-label">scheduling efficiency improvement</span>
+              <span class="io-case__metric-num">4h→30m</span>
+              <span class="io-case__metric-label">compliance reporting time</span>
             </div>
-            <p class="io-case__blurb">A recurring scheduling workflow that supported 350+ monthly audit sessions across rotating teams.</p>
+            <p class="io-case__blurb">Scheduling and compliance-tracking workflows for a large operations team running 350+ audit sessions a month across rotating teams.</p>
             <div class="io-case__row">
               <div class="io-case__tools">
                 <span class="io-pill io-pill--sm">Excel</span>
                 <span class="io-pill io-pill--sm">Google Sheets</span>
                 <span class="io-pill io-pill--sm">Scheduling</span>
-                <span class="io-pill io-pill--sm">Operations</span>
+                <span class="io-pill io-pill--sm">Compliance Tracking</span>
               </div>
               <button type="button" class="io-case__more io-case__cta"
-                      aria-label="Read case study: Auditor Scheduling and Data Integration"
-                      aria-haspopup="dialog" aria-controls="modal-scheduling">
+                      aria-label="Read case study: Audit Scheduling and Compliance Tracking"
+                      aria-haspopup="dialog" aria-controls="modal-audit">
                 Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </article>
 
-          <div class="io-modal" id="modal-scheduling" role="dialog" aria-modal="true" aria-labelledby="modal-scheduling-title">
+          <div class="io-modal" id="modal-audit" role="dialog" aria-modal="true" aria-labelledby="modal-audit-title">
             <div class="io-modal__panel" data-lenis-prevent>
               <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
               <div class="io-modal__head">
                 <div class="io-eyebrow io-eyebrow--accent">Case study</div>
-                <h2 class="io-modal__title" id="modal-scheduling-title">Auditor Scheduling &amp; Data Integration</h2>
-                <div class="io-mono io-case__tag">WORKFLOW · SCHEDULING</div>
+                <h2 class="io-modal__title" id="modal-audit-title">Audit Scheduling &amp; Compliance Tracking</h2>
+                <div class="io-mono io-case__tag">SCHEDULING · COMPLIANCE</div>
               </div>
               <div class="io-modal__body">
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>A large operations team ran recurring audit sessions across multiple sites. Schedules lived in scattered spreadsheets; assignments were copy-pasted between owners weekly.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Manual scheduling created mismatched assignments, late confirmations, and an estimated 30% rate of last-minute swaps that disrupted sessions.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Designed a single source of truth in Google Sheets — a master roster with validation rules, role-based assignment templates, and a derived view that summarised the upcoming week. Standardised intake from team leads via a simple form so changes flowed into one place.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>A large operations team ran recurring audit sessions across multiple sites. Scheduling lived in scattered spreadsheets, and compliance status was tracked inconsistently across leads, requiring manual collation each cycle.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Manual scheduling created mismatched assignments and an estimated 30% rate of last-minute swaps that disrupted sessions. Separately, compliance reports took half a day to assemble and drifted between sources, leading to follow-up loops and missed deadlines.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Designed a single source of truth in Google Sheets — a master roster with validation rules, role-based assignment templates, and standardised intake from team leads via a simple form. Built a unified compliance tracking schema in Excel alongside it, with categorical status fields, owner, due date, and resolution notes, using pivot tables and conditional formatting for a one-page weekly summary leads could filter by team and cycle.</p></div>
                 <div class="io-modal__meta">
                   <div class="io-modal__meta-col">
                     <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
-                    <div class="io-case__tools"><span class="io-pill io-pill--sm">Excel</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Scheduling</span><span class="io-pill io-pill--sm">Operations</span></div>
+                    <div class="io-case__tools"><span class="io-pill io-pill--sm">Excel</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Scheduling</span><span class="io-pill io-pill--sm">Compliance Tracking</span></div>
                   </div>
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">350+ sessions / month · 1,000+ records / month</p></div>
-                </div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
-                  <ul class="io-impact">
-                    <li><i data-lucide="check"></i><span>~20% improvement in scheduling efficiency</span></li>
-                    <li><i data-lucide="check"></i><span>~30% reduction in session disruptions</span></li>
-                    <li><i data-lucide="check"></i><span>Lead time for schedule publication cut from 3 days to same-day</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- ╚═══ /scheduling ══════════════════════════════════════════ -->
-
-          <!-- ╔═══ PROJECT BLOCK: compliance ════════════════════════════ -->
-          <article class="io-case" data-modal="modal-compliance">
-            <div class="io-case__eyebrow">
-              <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
-              <span class="io-mono io-case__tag">· COMPLIANCE · REPORTING</span>
-            </div>
-            <h3 class="io-case__title">Audit Tracking &amp; Compliance Workflow</h3>
-            <div class="io-case__metric">
-              <span class="io-case__metric-num">4h→30m</span>
-              <span class="io-case__metric-label">compliance reporting time</span>
-            </div>
-            <p class="io-case__blurb">Standardised audit status reporting across multiple teams with weekly compliance summaries.</p>
-            <div class="io-case__row">
-              <div class="io-case__tools">
-                <span class="io-pill io-pill--sm">Excel</span>
-                <span class="io-pill io-pill--sm">Google Sheets</span>
-                <span class="io-pill io-pill--sm">Compliance Tracking</span>
-                <span class="io-pill io-pill--sm">Reporting</span>
-              </div>
-              <button type="button" class="io-case__more io-case__cta"
-                      aria-label="Read case study: Audit Tracking and Compliance Workflow"
-                      aria-haspopup="dialog" aria-controls="modal-compliance">
-                Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-
-          <div class="io-modal" id="modal-compliance" role="dialog" aria-modal="true" aria-labelledby="modal-compliance-title">
-            <div class="io-modal__panel" data-lenis-prevent>
-              <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
-              <div class="io-modal__head">
-                <div class="io-eyebrow io-eyebrow--accent">Case study</div>
-                <h2 class="io-modal__title" id="modal-compliance-title">Audit Tracking &amp; Compliance Workflow</h2>
-                <div class="io-mono io-case__tag">COMPLIANCE · REPORTING</div>
-              </div>
-              <div class="io-modal__body">
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Audit status was tracked inconsistently across leads. Compliance reviews required manual collation and reconciliation each cycle.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Reports took half a day to assemble and contained drift between sources, leading to follow-up loops and missed deadlines.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built a unified tracking schema in Excel with categorical status fields, owner, due date, and resolution notes. Used pivot tables and conditional formatting for weekly rollups, with a one-page summary view leads could filter by team and cycle.</p></div>
-                <div class="io-modal__meta">
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Tools</span><div class="io-case__tools"><span class="io-pill io-pill--sm">Excel</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Compliance Tracking</span><span class="io-pill io-pill--sm">Reporting</span></div></div>
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">Reviewed across 6 teams · weekly cycle</p></div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">350+ sessions / month · 1,000+ records / month · reviewed across 6 teams weekly</p></div>
                 </div>
                 <div class="io-modal__block">
-                  <span class="io-eyebrow io-eyebrow--neutral">Before / After</span>
+                  <span class="io-eyebrow io-eyebrow--neutral">Before / After — Compliance Reporting</span>
                   <div class="io-compare">
                     <div class="io-compare__row">
                       <span class="io-compare__label">Before</span>
@@ -543,113 +493,62 @@
                 </div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
                   <ul class="io-impact">
+                    <li><i data-lucide="check"></i><span>~20% improvement in scheduling efficiency; ~30% reduction in session disruptions</span></li>
+                    <li><i data-lucide="check"></i><span>Lead time for schedule publication cut from 3 days to same-day</span></li>
                     <li><i data-lucide="check"></i><span>Compliance reporting time reduced from ~4 hours to ~30 minutes</span></li>
-                    <li><i data-lucide="check"></i><span>Eliminated duplicate-entry drift between team sheets</span></li>
-                    <li><i data-lucide="check"></i><span>Audit close-out rate improved across consecutive cycles</span></li>
+                    <li><i data-lucide="check"></i><span>Eliminated duplicate-entry drift between team sheets; audit close-out rate improved across consecutive cycles</span></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
-          <!-- ╚═══ /compliance ══════════════════════════════════════════ -->
+          <!-- ╚═══ /audit ═══════════════════════════════════════════════ -->
 
-          <!-- ╔═══ PROJECT BLOCK: cleaning ══════════════════════════════ -->
-          <article class="io-case" data-modal="modal-cleaning">
+          <!-- ╔═══ PROJECT BLOCK: cleanreport ═══════════════════════════ -->
+          <article class="io-case" data-modal="modal-cleanreport">
             <div class="io-case__eyebrow">
               <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
-              <span class="io-mono io-case__tag">· PIPELINE · STANDARDISATION</span>
+              <span class="io-mono io-case__tag">· DATA CLEANING · REPORTING</span>
             </div>
-            <h3 class="io-case__title">Data Cleaning &amp; Standardisation Workflow</h3>
+            <h3 class="io-case__title">Data Cleaning &amp; Operations Reporting Workflow</h3>
             <div class="io-case__metric">
-              <span class="io-case__metric-num">40%</span>
-              <span class="io-case__metric-label">reduction in manual downstream workload</span>
+              <span class="io-case__metric-num">3→1</span>
+              <span class="io-case__metric-label">views to answer "what changed this week?"</span>
             </div>
-            <p class="io-case__blurb">A reusable spreadsheet workflow that normalises messy operational inputs into a single schema.</p>
+            <p class="io-case__blurb">Standardised messy operational inputs into a single schema, then rebuilt the reporting tracker so leads could answer "what changed?" at a glance.</p>
             <div class="io-case__row">
               <div class="io-case__tools">
                 <span class="io-pill io-pill--sm">Excel</span>
                 <span class="io-pill io-pill--sm">Google Sheets</span>
                 <span class="io-pill io-pill--sm">Data Cleaning</span>
-                <span class="io-pill io-pill--sm">Data Validation</span>
-              </div>
-              <button type="button" class="io-case__more io-case__cta"
-                      aria-label="Read case study: Data Cleaning and Standardisation Workflow"
-                      aria-haspopup="dialog" aria-controls="modal-cleaning">
-                Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </article>
-
-          <div class="io-modal" id="modal-cleaning" role="dialog" aria-modal="true" aria-labelledby="modal-cleaning-title">
-            <div class="io-modal__panel" data-lenis-prevent>
-              <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
-              <div class="io-modal__head">
-                <div class="io-eyebrow io-eyebrow--accent">Case study</div>
-                <h2 class="io-modal__title" id="modal-cleaning-title">Data Cleaning &amp; Standardisation Workflow</h2>
-                <div class="io-mono io-case__tag">PIPELINE · STANDARDISATION</div>
-              </div>
-              <div class="io-modal__body">
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Operational inputs arrived in inconsistent formats — different column names, mixed casing, partial dates, free-text categories.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Each downstream report needed ad-hoc cleanup, doubling effort and introducing transcription errors.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built a structured Sheets workbook with column-rename maps, date-format helpers, and a category normalisation lookup table. Documented a checklist so non-engineers could re-run the workflow on each new input batch.</p></div>
-                <div class="io-modal__meta">
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Tools</span><div class="io-case__tools"><span class="io-pill io-pill--sm">Excel</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Data Cleaning</span><span class="io-pill io-pill--sm">Data Validation</span></div></div>
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">~1,000 records / month · 8 input variants</p></div>
-                </div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
-                  <ul class="io-impact">
-                    <li><i data-lucide="check"></i><span>Estimated 40% reduction in manual workload for downstream reports</span></li>
-                    <li><i data-lucide="check"></i><span>Deduplicated category list from ~60 freeform values to 14 canonical ones</span></li>
-                    <li><i data-lucide="check"></i><span>Reused across three subsequent reporting projects</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- ╚═══ /cleaning ════════════════════════════════════════════ -->
-
-          <!-- ╔═══ PROJECT BLOCK: reporting ═════════════════════════════ -->
-          <article class="io-case" data-modal="modal-reporting">
-            <div class="io-case__eyebrow">
-              <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
-              <span class="io-mono io-case__tag">· REPORTING · OPERATIONS</span>
-            </div>
-            <h3 class="io-case__title">Operations Reporting &amp; Tracker Improvements</h3>
-            <div class="io-case__metric">
-              <span class="io-case__metric-num">3→1</span>
-              <span class="io-case__metric-label">views to answer "what changed this week?"</span>
-            </div>
-            <p class="io-case__blurb">Reworked an operations reporting tracker so leads could answer "what changed this week?" at a glance.</p>
-            <div class="io-case__row">
-              <div class="io-case__tools">
-                <span class="io-pill io-pill--sm">Excel</span>
-                <span class="io-pill io-pill--sm">Google Sheets</span>
                 <span class="io-pill io-pill--sm">Reporting</span>
-                <span class="io-pill io-pill--sm">Operations Analytics</span>
               </div>
               <button type="button" class="io-case__more io-case__cta"
-                      aria-label="Read case study: Operations Reporting and Tracker Improvements"
-                      aria-haspopup="dialog" aria-controls="modal-reporting">
+                      aria-label="Read case study: Data Cleaning and Operations Reporting Workflow"
+                      aria-haspopup="dialog" aria-controls="modal-cleanreport">
                 Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </article>
 
-          <div class="io-modal" id="modal-reporting" role="dialog" aria-modal="true" aria-labelledby="modal-reporting-title">
+          <div class="io-modal" id="modal-cleanreport" role="dialog" aria-modal="true" aria-labelledby="modal-cleanreport-title">
             <div class="io-modal__panel" data-lenis-prevent>
               <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
               <div class="io-modal__head">
                 <div class="io-eyebrow io-eyebrow--accent">Case study</div>
-                <h2 class="io-modal__title" id="modal-reporting-title">Operations Reporting &amp; Tracker Improvements</h2>
-                <div class="io-mono io-case__tag">REPORTING · OPERATIONS</div>
+                <h2 class="io-modal__title" id="modal-cleanreport-title">Data Cleaning &amp; Operations Reporting Workflow</h2>
+                <div class="io-mono io-case__tag">DATA CLEANING · REPORTING</div>
               </div>
               <div class="io-modal__body">
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>An existing report surfaced raw metrics but no narrative — leads still asked the same week-over-week questions in meetings.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>The report answered "what?" but not "what changed?" — defeating the point of self-serve reporting.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Restructured the tracker in Excel into three views: a week-over-week summary, a rolling 8-week trend, and an exception page surfacing outliers. Added clear callouts and conditional formatting for material changes.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Operational inputs arrived in inconsistent formats — different column names, mixed casing, partial dates, free-text categories. The existing downstream report surfaced raw metrics but no narrative, so leads kept asking the same week-over-week questions in meetings.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Each downstream report needed ad-hoc cleanup, doubling effort and introducing transcription errors. Even once cleaned, the report answered "what?" but not "what changed?" — defeating the point of self-serve reporting.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built a structured Sheets workbook with column-rename maps, date-format helpers, and a category normalisation lookup table, documented as a checklist so non-engineers could re-run it on each new input batch. Restructured the downstream tracker into three views — a week-over-week summary, a rolling 8-week trend, and an exception page — with conditional formatting for material changes.</p></div>
                 <div class="io-modal__meta">
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Tools</span><div class="io-case__tools"><span class="io-pill io-pill--sm">Excel</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Reporting</span><span class="io-pill io-pill--sm">Operations Analytics</span></div></div>
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">Used by ops leads across multiple teams · weekly cadence</p></div>
+                  <div class="io-modal__meta-col">
+                    <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
+                    <div class="io-case__tools"><span class="io-pill io-pill--sm">Excel</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Data Cleaning</span><span class="io-pill io-pill--sm">Reporting</span></div>
+                  </div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">~1,000 records / month · 8 input variants · used by ops leads across multiple teams, weekly cadence</p></div>
                 </div>
                 <div class="io-modal__block">
                   <span class="io-eyebrow io-eyebrow--neutral">Views to Answer &quot;What Changed?&quot;</span>
@@ -668,15 +567,212 @@
                 </div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
                   <ul class="io-impact">
-                    <li><i data-lucide="check"></i><span>Reduced standing-meeting time discussing report basics</span></li>
-                    <li><i data-lucide="check"></i><span>Leads began acting on outlier flags within the same week</span></li>
-                    <li><i data-lucide="check"></i><span>Tracker adoption rose across the team after redesign</span></li>
+                    <li><i data-lucide="check"></i><span>Estimated 40% reduction in manual workload for downstream reports</span></li>
+                    <li><i data-lucide="check"></i><span>Deduplicated category list from ~60 freeform values to 14 canonical ones, reused across 3 subsequent reporting projects</span></li>
+                    <li><i data-lucide="check"></i><span>Reduced views needed to answer "what changed this week?" from 3 to 1</span></li>
+                    <li><i data-lucide="check"></i><span>Leads began acting on outlier flags within the same week; tracker adoption rose after redesign</span></li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
-          <!-- ╚═══ /reporting ═══════════════════════════════════════════ -->
+          <!-- ╚═══ /cleanreport ═════════════════════════════════════════ -->
+
+          <!-- ╔═══ PROJECT BLOCK: hdb (coursework, merged with BTO hypothesis test) ═ -->
+          <article class="io-case" data-modal="modal-hdb">
+            <div class="io-case__eyebrow">
+              <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
+              <span class="io-mono io-case__tag">· COURSEWORK · HOUSING MARKET ANALYSIS</span>
+            </div>
+            <h3 class="io-case__title">HDB Housing Market: Analysis &amp; Price Hypothesis Test</h3>
+            <div class="io-case__metric">
+              <span class="io-case__metric-num">$108K</span>
+              <span class="io-case__metric-label">statistically confirmed BTO price gap (p&lt;0.001)</span>
+            </div>
+            <p class="io-case__blurb">Coursework on real HDB data: a NumPy exploratory analysis across 3 datasets, followed by a Minitab hypothesis test confirming a real BTO price gap by room type.</p>
+            <div class="io-case__row">
+              <div class="io-case__tools">
+                <span class="io-pill io-pill--sm">NumPy</span>
+                <span class="io-pill io-pill--sm">Matplotlib</span>
+                <span class="io-pill io-pill--sm">Minitab</span>
+                <span class="io-pill io-pill--sm">Hypothesis Testing</span>
+              </div>
+              <button type="button" class="io-case__more io-case__cta"
+                      aria-label="Read case study: HDB Housing Market Analysis and Price Hypothesis Test"
+                      aria-haspopup="dialog" aria-controls="modal-hdb">
+                Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <div class="io-modal" id="modal-hdb" role="dialog" aria-modal="true" aria-labelledby="modal-hdb-title">
+            <div class="io-modal__panel" data-lenis-prevent>
+              <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+              <div class="io-modal__head">
+                <div class="io-eyebrow io-eyebrow--accent">Case study — coursework</div>
+                <h2 class="io-modal__title" id="modal-hdb-title">HDB Housing Market: Analysis &amp; Price Hypothesis Test</h2>
+                <div class="io-mono io-case__tag">COURSEWORK · HOUSING MARKET ANALYSIS</div>
+              </div>
+              <div class="io-modal__body">
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Two connected projects completed as coursework for the Specialist Diploma in Data Science (Data Engineering) at Singapore Polytechnic: an exploratory NumPy/Matplotlib analysis across 3 real HDB datasets from data.gov.sg (property stock, completion trends, BTO pricing — 15,286 records), followed by a formal Minitab hypothesis test on the same BTO pricing data for the Introduction to Statistics module, reusing the dataset with lecturer approval.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>The exploratory analysis surfaced a real question — does room type actually drive a statistically meaningful price difference, or does it just look that way? — that needed a properly tested answer, not just an eyeballed gap. The exploratory phase itself also required reconciling town names, years, and record schemas across separate files using NumPy alone, with no pandas shortcuts.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Cleaned and analysed all three HDB datasets in NumPy — boolean indexing, string cleanup, argsort/argmax ranking — including a cross-dataset supply-vs-price correlation that looked meaningful with 6 town-matched data points and disappeared once properly rebuilt at town-and-year granularity (94 matched pairs). Followed up with a formal two-sample hypothesis test in Minitab: cleaned the pricing data to 184 records, tested independence and normality (Anderson-Darling), checked equal variances three ways (Levene's, Bonett's, F-test), then ran a pooled two-sample t-test.</p></div>
+                <div class="io-modal__meta">
+                  <div class="io-modal__meta-col">
+                    <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
+                    <div class="io-case__tools"><span class="io-pill io-pill--sm">NumPy</span><span class="io-pill io-pill--sm">Matplotlib</span><span class="io-pill io-pill--sm">Minitab</span><span class="io-pill io-pill--sm">Hypothesis Testing</span></div>
+                  </div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">15,286 records / 3 datasets (NumPy phase) · 184 records, 3 variance checks (Minitab phase)</p></div>
+                </div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
+                  <ul class="io-impact">
+                    <li><i data-lucide="check"></i><span>Caught a small-sample-size flaw in the exploratory correlation before presenting it — rebuilt from 6 to 94 matched data points, changing the conclusion from "meaningful relationship" to "no meaningful relationship"</span></li>
+                    <li><i data-lucide="check"></i><span>Confirmed 4-room BTO flats cost $108,216 more than 3-room flats on average (95% CI: $94,311–$122,121), t=-15.36, p&lt;0.001, Cohen's d=2.26</span></li>
+                    <li><i data-lucide="check"></i><span>Caught and fixed a real internal contradiction during hypothesis-test review: one section claimed independence while another admitted town/year clustering</span></li>
+                    <li><i data-lucide="check"></i><span>1.17M HDB units and a 78.6% BTO price increase (2008–2024) established during the exploratory phase, later grounding the formal hypothesis test</span></li>
+                  </ul>
+                </div>
+                <div class="io-modal__block">
+                  <span class="io-eyebrow io-eyebrow--neutral">Source</span>
+                  <div class="io-modal__links">
+                    <a class="io-case__more" href="https://github.com/Sanctional/data-science-case-studies/tree/main/ca1-hdb-housing-market-analysis" target="_blank" rel="noopener noreferrer">View exploratory notebooks on GitHub <i data-lucide="external-link" aria-hidden="true"></i></a>
+                    <a class="io-case__more" href="https://github.com/Sanctional/data-science-case-studies/tree/main/bto-price-hypothesis-test" target="_blank" rel="noopener noreferrer">View hypothesis test on GitHub <i data-lucide="external-link" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ╚═══ /hdb ═════════════════════════════════════════════════ -->
+
+          <!-- ╔═══ PROJECT BLOCK: workforce ═════════════════════════════ -->
+          <article class="io-case" data-modal="modal-workforce">
+            <div class="io-case__eyebrow">
+              <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
+              <span class="io-mono io-case__tag">· COURSEWORK · WORKFORCE ANALYSIS</span>
+            </div>
+            <h3 class="io-case__title">Singapore Workforce &amp; Employment Analysis</h3>
+            <div class="io-case__metric">
+              <span class="io-case__metric-num">5</span>
+              <span class="io-case__metric-label">data-integrity issues caught via independent review</span>
+            </div>
+            <p class="io-case__blurb">Individual coursework (40% of grade) using live government API data, pandas, and PostgreSQL to analyse Singapore's workforce trends over 25 years.</p>
+            <div class="io-case__row">
+              <div class="io-case__tools">
+                <span class="io-pill io-pill--sm">Pandas</span>
+                <span class="io-pill io-pill--sm">PostgreSQL</span>
+                <span class="io-pill io-pill--sm">SQLAlchemy</span>
+                <span class="io-pill io-pill--sm">REST API</span>
+              </div>
+              <button type="button" class="io-case__more io-case__cta"
+                      aria-label="Read case study: Singapore Workforce and Employment Analysis"
+                      aria-haspopup="dialog" aria-controls="modal-workforce">
+                Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <div class="io-modal" id="modal-workforce" role="dialog" aria-modal="true" aria-labelledby="modal-workforce-title">
+            <div class="io-modal__panel" data-lenis-prevent>
+              <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+              <div class="io-modal__head">
+                <div class="io-eyebrow io-eyebrow--accent">Case study — coursework</div>
+                <h2 class="io-modal__title" id="modal-workforce-title">Singapore Workforce &amp; Employment Analysis</h2>
+                <div class="io-mono io-case__tag">COURSEWORK · WORKFORCE ANALYSIS</div>
+              </div>
+              <div class="io-modal__body">
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Completed individually as 40% of the IT8701 Introduction to Programming for Data Science module (Specialist Diploma in Data Science, Data Engineering, Singapore Polytechnic) — pandas, matplotlib, seaborn, SQLAlchemy, and a local PostgreSQL database, live-fetching data directly from data.gov.sg's REST API rather than downloaded CSVs.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Three labour-market datasets — quarterly unemployment (1992–2026), annual employment by sector (2001–2025), and labour force status by age (1991–2025) — needed reshaping from wide to long format, merging, and writing to a real relational database, while every headline claim in the final analysis had to hold up under independent scrutiny.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built the full pipeline — live pagination against the data.gov.sg REST API, pd.melt() to reshape wide sector data, pd.to_numeric(errors='coerce') for type coercion, and a SQLAlchemy write/read round-trip to PostgreSQL, independently verified via psql. Ran an independent review pass against the actual notebook code, which surfaced 5 real issues before submission — including a false sub-sector-sum claim, headline percentages with no computed code behind them, and a database exception-handling gap — all fixed and reverified against fresh live data.</p></div>
+                <div class="io-modal__meta">
+                  <div class="io-modal__meta-col">
+                    <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
+                    <div class="io-case__tools"><span class="io-pill io-pill--sm">Pandas</span><span class="io-pill io-pill--sm">PostgreSQL</span><span class="io-pill io-pill--sm">SQLAlchemy</span><span class="io-pill io-pill--sm">REST API</span></div>
+                  </div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">3 live-fetched datasets · 316-row table written to PostgreSQL · 33 executed notebook cells</p></div>
+                </div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
+                  <ul class="io-impact">
+                    <li><i data-lucide="check"></i><span>Total employment growth verified via computed code, not just cited: 2.17M (2001) → 4.12M (2025), +90%</span></li>
+                    <li><i data-lucide="check"></i><span>Caught and fixed a false claim: Services sub-sector totals only reconcile with the sector total from 2004 onward, not earlier years</span></li>
+                    <li><i data-lucide="check"></i><span>Fixed a real exception-handling gap: PostgreSQL errors raised through pandas aren't caught by a bare SQLAlchemyError clause</span></li>
+                    <li><i data-lucide="check"></i><span>All 5 issues caught before submission — independent review built into the process, not bolted on afterward</span></li>
+                  </ul>
+                </div>
+                <div class="io-modal__block">
+                  <span class="io-eyebrow io-eyebrow--neutral">Source</span>
+                  <div class="io-modal__links">
+                    <a class="io-case__more" href="https://github.com/Sanctional/data-science-case-studies/tree/main/ca2-workforce-employment-analysis" target="_blank" rel="noopener noreferrer">View notebook on GitHub <i data-lucide="external-link" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ╚═══ /workforce ═══════════════════════════════════════════ -->
+
+          <!-- ╔═══ PROJECT BLOCK: churn ═════════════════════════════════ -->
+          <article class="io-case" data-modal="modal-churn">
+            <div class="io-case__eyebrow">
+              <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
+              <span class="io-mono io-case__tag">· COURSEWORK · CUSTOMER CHURN</span>
+            </div>
+            <h3 class="io-case__title">Telecom Customer Churn: Exploratory Data Analysis</h3>
+            <div class="io-case__metric">
+              <span class="io-case__metric-num">7,039</span>
+              <span class="io-case__metric-label">records analysed across 21 variables</span>
+            </div>
+            <p class="io-case__blurb">Minitab EDA on telecom customer data — profiling what distinguishes customers who churn, from contract type to tenure and monthly charges.</p>
+            <div class="io-case__row">
+              <div class="io-case__tools">
+                <span class="io-pill io-pill--sm">Minitab</span>
+                <span class="io-pill io-pill--sm">Exploratory Data Analysis</span>
+                <span class="io-pill io-pill--sm">Data Visualisation</span>
+                <span class="io-pill io-pill--sm">Correlation Analysis</span>
+              </div>
+              <button type="button" class="io-case__more io-case__cta"
+                      aria-label="Read case study: Telecom Customer Churn Exploratory Data Analysis"
+                      aria-haspopup="dialog" aria-controls="modal-churn">
+                Read case study <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <div class="io-modal" id="modal-churn" role="dialog" aria-modal="true" aria-labelledby="modal-churn-title">
+            <div class="io-modal__panel" data-lenis-prevent>
+              <button class="io-modal__close" data-modal-close aria-label="Close"><i data-lucide="x"></i></button>
+              <div class="io-modal__head">
+                <div class="io-eyebrow io-eyebrow--accent">Case study — coursework</div>
+                <h2 class="io-modal__title" id="modal-churn-title">Telecom Customer Churn: Exploratory Data Analysis</h2>
+                <div class="io-mono io-case__tag">COURSEWORK · CUSTOMER CHURN</div>
+              </div>
+              <div class="io-modal__body">
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Completed as part of the Introduction to Statistics for Data Science module (Specialist Diploma in Data Science, Singapore Polytechnic) — an EDA exercise on a real telecom customer dataset (7,039 customers, 21 variables), merged from two source files in Minitab.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Reducing customer churn starts with knowing what actually distinguishes customers who leave — the brief asked for a full exploratory profile, not just a single headline stat.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Classified all 21 variables by data type, computed descriptive statistics split by churn status, compared distributions via boxplots, and tested a numeric relationship (tenure vs. monthly charges) via correlation. Identified qualitative variables with the largest proportional gaps between churned and non-churned customers.</p></div>
+                <div class="io-modal__meta">
+                  <div class="io-modal__meta-col">
+                    <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
+                    <div class="io-case__tools"><span class="io-pill io-pill--sm">Minitab</span><span class="io-pill io-pill--sm">Exploratory Data Analysis</span><span class="io-pill io-pill--sm">Correlation Analysis</span></div>
+                  </div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">7,039 customer records · 21 variables classified and analysed</p></div>
+                </div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
+                  <ul class="io-impact">
+                    <li><i data-lucide="check"></i><span>Churned customers skew toward lower tenure and higher monthly charges — newer customers on relatively expensive plans</span></li>
+                    <li><i data-lucide="check"></i><span>57.3% of churned customers paid by Electronic check, vs. only 25.0% of retained customers — the single largest payment-method gap found</span></li>
+                    <li><i data-lucide="check"></i><span>Churn concentrated in month-to-month contracts, paperless billing, and customers without online security — a clear at-risk profile, not just a single-variable effect</span></li>
+                    <li><i data-lucide="check"></i><span>Tenure and monthly charges showed only a weak correlation (r=0.248) — flagged as weak, not overstated as a strong relationship</span></li>
+                  </ul>
+                </div>
+                <div class="io-modal__block">
+                  <span class="io-eyebrow io-eyebrow--neutral">Source</span>
+                  <div class="io-modal__links">
+                    <a class="io-case__more" href="https://github.com/Sanctional/data-science-case-studies/tree/main/customer-churn-eda" target="_blank" rel="noopener noreferrer">View write-up on GitHub <i data-lucide="external-link" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ╚═══ /churn ═══════════════════════════════════════════════ -->
 
         </div>
       </div>
@@ -773,26 +869,15 @@
             </div>
           </article>
 
-          <article class="io-project io-project--wide">
+          <article class="io-project">
             <span class="io-project__num"></span>
-            <div class="io-project__wide-grid">
-              <div class="io-project__wide-col">
-                <h3 class="io-project__title">Podcast Interviewing &amp; Production</h3>
-                <p class="io-project__blurb">Interviewer and on-camera host for a B2B podcast series featuring gym owners and founders — 6+ episodes recorded to date, with the production work end to end:</p>
-                <div class="io-project__tools">
-                  <span class="io-pill io-pill--sm">On-Camera Interviewing</span>
-                  <span class="io-pill io-pill--sm">Guest Research</span>
-                  <span class="io-pill io-pill--sm">Production Coordination</span>
-                  <span class="io-pill io-pill--sm">Google Docs</span>
-                </div>
-              </div>
-              <ul class="io-impact io-project__list">
-                <li><i data-lucide="check"></i><span>Interviewed and hosted on-camera, running structured guest interviews start to finish</span></li>
-                <li><i data-lucide="check"></i><span>Coordinated pre-production — scheduling recordings, confirming guests and locations</span></li>
-                <li><i data-lucide="check"></i><span>Designed custom guest questionnaires per gym from a master template</span></li>
-                <li><i data-lucide="check"></i><span>Provided on-set production support and handed off footage to the editor</span></li>
-                <li><i data-lucide="check"></i><span>Reviewed edits before release and coordinated episode distribution</span></li>
-              </ul>
+            <h3 class="io-project__title">Podcast Interviewing &amp; Production</h3>
+            <p class="io-project__blurb">Interviewer and on-camera host for a B2B podcast series featuring gym owners and founders — 6+ episodes recorded to date. Owned production end to end: pre-production scheduling, custom guest questionnaires, on-set support, and coordinating edits through to release.</p>
+            <div class="io-project__tools">
+              <span class="io-pill io-pill--sm">On-Camera Interviewing</span>
+              <span class="io-pill io-pill--sm">Guest Research</span>
+              <span class="io-pill io-pill--sm">Production Coordination</span>
+              <span class="io-pill io-pill--sm">Google Docs</span>
             </div>
           </article>
 
@@ -826,10 +911,12 @@
           </div>
           <div class="io-about__copy">
             <p>
-              A <span class="io-em">data-driven operations professional</span>
-              working across Data Operations and Operations Analyst work, with
-              experience in programme coordination, workflow optimisation,
-              operational reporting, audit tracking, and stakeholder coordination.
+              I'm an <span class="io-em">operations professional</span> who
+              turns messy processes into reliable systems — schedules that
+              hold, reports that update themselves, audit trails people can
+              trust. I'm now pointing that same instinct at data: building
+              the automation and analysis underneath operations work I
+              already know how to run.
             </p>
             <p>
               Currently <span class="io-em">Operations Manager at Strategym</span>,
@@ -849,47 +936,46 @@
             <p>
               Day to day I work in <span class="io-em">Excel and Google
               Sheets</span>, with growing hands-on experience in Google Apps
-              Script and API-based automation: operational trackers, reporting
-              workflows, data validation and cleaning, scheduling, and audit /
-              compliance views. I also use <span class="io-em">AI tools —
+              Script and API-based automation. I also use <span class="io-em">AI tools —
               Claude, Wispr Flow, Gemini, and similar</span> — as an extension
               of that work rather than a substitute for it: faster drafting and
               documentation, an extra layer of accuracy checking on data, and
               quicker research turnaround, while the judgment and final calls
               stay mine.
             </p>
-            <div class="io-about__sig">
-              <span class="io-mono">— Ivan Ong</span>
-            </div>
           </div>
         </div>
 
         <!-- ===== CAREER TIMELINE — visual complement to the prose above ===== -->
         <div class="io-timeline">
           <div class="io-timeline__track">
-            <div class="io-timeline__node">
+            <div class="io-timeline__node" tabindex="0">
               <span class="io-timeline__dot"></span>
               <span class="io-timeline__date">2019 – 2022</span>
               <p class="io-timeline__role">Retail &amp; Service Roles</p>
               <p class="io-timeline__org">ASUS · EnergyOne · AFTERSHOCK · Luxottica</p>
+              <div class="io-timeline__popover">Front-line retail and service roles across electronics, energy, and eyewear retail — customer service, sales, and day-to-day store operations before moving into operations-focused work.</div>
             </div>
-            <div class="io-timeline__node">
+            <div class="io-timeline__node" tabindex="0">
               <span class="io-timeline__dot"></span>
               <span class="io-timeline__date">2022 – 2024</span>
               <p class="io-timeline__role">National Service Inspector</p>
               <p class="io-timeline__org">Singapore Police Force</p>
+              <div class="io-timeline__popover">National Service posting with the Singapore Police Force, coordinating large rotating teams — auditing, scheduling, and compliance tracking. This is where I learned to treat process as product.</div>
             </div>
-            <div class="io-timeline__node">
+            <div class="io-timeline__node" tabindex="0">
               <span class="io-timeline__dot"></span>
               <span class="io-timeline__date">2024 – 2026</span>
               <p class="io-timeline__role">Operations Programme Coordinator</p>
               <p class="io-timeline__org">Team Axis Pte Ltd</p>
+              <div class="io-timeline__popover">Coordinated operations programmes at Team Axis — audit scheduling, compliance tracking, data cleaning, and reporting workflows across rotating teams.</div>
             </div>
-            <div class="io-timeline__node io-timeline__node--current">
+            <div class="io-timeline__node io-timeline__node--current" tabindex="0">
               <span class="io-timeline__dot"></span>
               <span class="io-timeline__date">2026 – Present</span>
               <p class="io-timeline__role">Operations Manager</p>
               <p class="io-timeline__org">Strategym</p>
+              <div class="io-timeline__popover">Currently at Strategym, supporting the founder directly across client engagement and business growth — lead pipelines, sales dashboards, and weekly reporting built on Google Apps Script and Sheets.</div>
             </div>
           </div>
         </div>

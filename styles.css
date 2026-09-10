@@ -139,6 +139,23 @@ html {
   scroll-behavior: auto; /* smooth scroll handled by ScrollSmoother */
 }
 
+/* Film-grain overlay — fixed to the viewport (not the page), so it reads as
+   a property of the screen rather than scrolling content. Pure CSS (an SVG
+   fractal-noise data URI), no image request. mix-blend-mode: overlay lets
+   it interact with whatever's underneath instead of just greying it out;
+   opacity is deliberately barely-there — this should register as "this
+   feels considered" on a viewer, never as a visible texture on its own. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 ::selection { background: var(--accent-0); color: var(--fg-0); }
 
 /* ===== UTILITY CLASSES ===== */
@@ -604,9 +621,11 @@ html {
 /* ===== METRICS ===== */
 .io-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr); /* 8 metrics — fixed 4 cols fills exactly 2 rows, no leftover slots */
   gap: var(--space-4);
 }
+@media (max-width: 860px) { .io-metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .io-metrics-grid { grid-template-columns: 1fr; } }
 .io-metric {
   display: flex;
   flex-direction: column;
@@ -690,9 +709,8 @@ html {
   text-wrap: pretty;
   text-align: justify;
   text-justify: inter-word;
-  hyphens: auto;
+  hyphens: none;
 }
-.io-about__sig { margin-top: var(--space-8); color: var(--fg-2); }
 
 @media (max-width: 800px) { .io-about { grid-template-columns: 1fr; gap: var(--space-8); } }
 
@@ -745,11 +763,58 @@ html {
 .io-timeline__role { font-size: 14px; font-weight: var(--fw-semi); color: var(--fg-0); margin: 0 0 2px; line-height: 1.3; }
 .io-timeline__org  { font-size: 12.5px; color: var(--fg-1); margin: 0; line-height: 1.4; }
 
+/* Timeline hover card — pure CSS (:hover / :focus-within), same pattern as
+   the skill hover cards below. Shows a brief description of the role,
+   hides the instant the cursor leaves (opacity/pointer-events, not
+   display, so it animates both ways). Anchored to the node's own box
+   (left:0/right:0) so it never overflows the container at either end
+   of the row. */
+.io-timeline__popover {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 0;
+  right: 0;
+  max-width: 280px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-popover);
+  font-size: 12.5px;
+  color: var(--fg-1);
+  line-height: 1.55;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+  z-index: 20;
+}
+.io-timeline__popover::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 20px;
+  width: 10px; height: 10px;
+  background: var(--bg-2);
+  border-right: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+  transform: translateY(-50%) rotate(45deg);
+}
+.io-timeline__node:hover .io-timeline__popover,
+.io-timeline__node:focus-within .io-timeline__popover {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 @media (max-width: 720px) {
   .io-timeline__track { flex-direction: column; gap: var(--space-8); }
   .io-timeline__track::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
   .io-timeline__node { padding-top: 0; padding-left: var(--space-8); }
   .io-timeline__dot { top: 2px; left: 0; }
+  /* Hover doesn't really exist on touch — show the description inline
+     instead, same fallback used for skill cards. */
+  .io-timeline__popover { position: static; opacity: 1; transform: none; pointer-events: auto; box-shadow: none; border: none; border-top: 1px solid var(--line-1); border-radius: 0; margin-top: var(--space-3); padding: var(--space-3) 0 0; background: transparent; max-width: none; }
+  .io-timeline__popover::after { display: none; }
 }
 
 /* ===== SKILLS ===== */
@@ -874,7 +939,7 @@ html {
 /* ===== CASE STUDIES ===== */
 .io-cases {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
 }
 .io-case {
@@ -925,7 +990,13 @@ html {
 }
 .io-case__more i { width: 14px; height: 14px; transition: transform var(--dur-1) var(--ease-out); }
 .io-case:hover .io-case__more i { transform: translateX(2px); }
+a.io-case__more:hover i { transform: translate(2px, -2px); }
 
+/* Source links inside a coursework modal — one or two external links to the
+   real GitHub repo, stacked with room to breathe. */
+.io-modal__links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); margin-top: var(--space-2); }
+
+@media (max-width: 1080px) { .io-cases { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 880px) { .io-cases { grid-template-columns: 1fr; } }
 
 /* ===== MODAL ===== */
@@ -1054,27 +1125,8 @@ html {
 /* flex + centered text: short blurbs sit centered in the available space
    instead of top-anchored with dead space below before the tools row */
 .io-project__blurb { margin: 0; font-size: 13px; color: var(--fg-1); line-height: 1.55; flex: 1; display: flex; align-items: center; }
-.io-project__list.io-impact { gap: var(--space-2); }
-.io-project__list.io-impact li { font-size: 13px; color: var(--fg-1); line-height: 1.5; }
-.io-project__list.io-impact i { width: 14px; height: 14px; margin-top: 2px; }
 .io-project__tools { display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* Wide card variant — used for the one project whose content (title + blurb +
-   tools + a 5-item list) doesn't fit the standard single-column card well.
-   Spans 2 grid tracks and reflows internally into two columns, rather than
-   sitting alone in a row with a large empty gap beside it. */
-.io-project--wide { grid-column: span 2; }
-.io-project__wide-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-8);
-  align-items: start;
-}
-.io-project__wide-col { display: flex; flex-direction: column; gap: var(--space-4); height: 100%; }
-@media (max-width: 700px) {
-  .io-project--wide { grid-column: 1 / -1; }
-  .io-project__wide-grid { grid-template-columns: 1fr; gap: var(--space-6); }
-}
 .io-projects__note {
   margin: var(--space-8) 0 0; display: flex; align-items: center; gap: 8px;
   font-size: 12px; color: var(--fg-1); font-family: var(--font-mono);
