@@ -973,6 +973,31 @@ reviewed and explicitly said so — see push decision below.
 
 ---
 
+## Phase 26 — og:url Fix + Repo Housekeeping (2026-09-11)
+
+Small follow-up in the same thread. Two items closed out from the running "what else is
+needed" list:
+
+- **`og:url` was `"/"` — an invalid Open Graph URL** (the spec requires an absolute URL; a
+  bare `/` could make link-preview scrapers on LinkedIn/Slack/etc. resolve it inconsistently
+  or fail silently). Fixed to `https://sanctional.github.io/Portfolio/`.
+- **Deleted the two stray untracked council files** (`council-report-2026-06-15.html`,
+  `council-transcript-2026-06-15.md`) — a real llm-council review from before the Strategym
+  rebuild, fully superseded (it flagged placeholder projects and a missing OG image, both
+  long since fixed). Ivan reviewed a summary of what it actually said before agreeing to clear
+  it — this wasn't blind cleanup. The 07 Sep council pair stays; that one's still relevant and
+  already committed.
+- Also deleted, unrelated to the site itself but same session: the local desktop mirror of
+  `Strategym\` (106+ files — Lead Management System build logs, client memos, the Interview
+  Task submission, company shirt design assets) per Ivan's explicit, confirmed request. This
+  was always just a sync mirror — the NAS is the source of truth and the MacBook is where
+  Strategym sessions actually happen — so this was desktop housekeeping, not data loss.
+  Noted in Claude's own Context.md, not tracked further here since it's outside this repo.
+
+Only `index.html` changed in this repo. Pushed with Ivan's explicit go-ahead.
+
+---
+
 ## Architectural Decisions to Preserve
 
 - GSAP owns all card `transform` — never add CSS `transform` on `.io-case:hover` or `.io-project:hover`; it will conflict with GSAP's `y` property
