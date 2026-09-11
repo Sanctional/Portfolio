@@ -998,6 +998,63 @@ Only `index.html` changed in this repo. Pushed with Ivan's explicit go-ahead.
 
 ---
 
+## Phase 27 — LLM Council Refinement Review + Hero Accuracy Fix (2026-09-11)
+
+Ivan asked the llm-council skill to review the whole site for anything worth refining before
+calling this batch of work done. Full council run: 5 advisors, 5 peer reviews, 1 chairman
+synthesis. Saved to `council/council-report-2026-09-11.html` and
+`council-transcript-2026-09-11.md`.
+
+**Verdict:** all 5 advisors independently converged on the hero section's "dashboard mockup"
+card (aria-hidden, purely decorative) as the one real remaining issue. Verified against the
+actual HTML after the council concluded (a gap every peer review independently flagged — no
+advisor had checked the live site before writing their response): the card's "Records / month"
+stat showed **1,247**, unlabeled, next to a pulsing "● Live" badge, while the site's own "By
+the numbers" section states the identical metric — same label — as **"1,000+"**, explicitly
+marked an estimate. Same metric, two different numbers, one dressed to look live and precise,
+one honestly disclosed. A real, checkable inconsistency, not a hypothetical one.
+
+Council also unanimously rated all further cosmetic polish (texture, animation, spacing) as
+exhausted — zero dissent. One real dissent worth logging for later: the Expansionist argued
+the bigger opportunity is surfacing the 3 coursework case studies more prominently (they're
+the only fully-verifiable proof on the site but sit one click deep in a modal) and treating
+the `data-science-case-studies` GitHub repo as a standalone discovery surface — not acted on
+this phase since it's net-new scope, not a refinement, and Ivan isn't currently job hunting.
+Logged for whenever that changes.
+
+**Fix applied (autonomous-loop tick, reversible local edit, not pushed):** matched the hero
+mockup to the real disclosed number and removed the false "live" framing —
+- `1,247` → `1,000+` for the "Records / month" stat, matching the real labeled metric exactly
+- Removed the `+18.2%` trend delta on that row — no corresponding real trend is disclosed
+  anywhere else on the site for this metric, so a specific unbacked percentage was the same
+  category of problem as the number itself
+- "Live" badge text → "Snapshot" (kept the pulse-dot visual, removed the specific "real-time"
+  claim; pairs correctly with the existing "Operations · weekly" cadence label already on the
+  card)
+
+Left everything else on the hero card untouched (2.4h avg cycle time, 350+ audits resolved —
+already matches the real "350+ Monthly sessions" metric elsewhere, 12 workflows) — these
+weren't the specific, verified inconsistency the council flagged, and touching them would be
+scope expansion beyond what was reviewed. Verified live via local server before logging: layout
+holds correctly with the trend delta removed, "Snapshot" badge renders correctly alongside the
+dot.
+
+Ivan reviewed the fix live and gave explicit go-ahead to push.
+
+**Council report files removed from the repo, all of them (11 Sep 2026), per Ivan's decision:**
+going forward, council review findings get folded into Claude's own Context.md instead of kept
+as standalone HTML/MD files in this repo — deleted `council-report-2026-09-07.html`,
+`council-transcript-2026-09-07.md`, `council-report-2026-09-11.html`, and
+`council-transcript-2026-09-11.md`. Nothing lost: both reviews' key findings (the 07 Sep
+publish-review-gate verdict, and this phase's hero-mockup fix verdict) are now condensed into
+Context.md so they survive without living as files in this repo. The `council/` folder itself
+is now empty (git doesn't track empty directories, so it won't show up in `git status` — no
+action needed there).
+
+Pushed together: the hero fix and the council-folder removal, in one commit.
+
+---
+
 ## Architectural Decisions to Preserve
 
 - GSAP owns all card `transform` — never add CSS `transform` on `.io-case:hover` or `.io-project:hover`; it will conflict with GSAP's `y` property
