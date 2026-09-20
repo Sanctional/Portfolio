@@ -105,30 +105,47 @@
   <!-- Skip link (a11y) -->
   <a href="#main" class="io-skip">Skip to content</a>
 
-  <!-- ===== NAV (single instance) ===== -->
-  <nav class="io-nav" id="top-nav">
-    <div class="io-nav__links" id="nav-links">
-      <div class="io-nav__side io-nav__side--left">
-        <a href="#work"  class="io-nav__link" data-nav="work">Work</a>
-        <a href="#about" class="io-nav__link" data-nav="about">About</a>
-      </div>
-      <div class="io-nav__side io-nav__side--right">
-        <a href="#contact" class="io-nav__link" data-nav="contact">Contact</a>
-        <a href="assets/Ivan_Ong_CV_Master.pdf" download target="_blank" rel="noopener"
-           class="io-btn io-btn--primary io-btn--sm">
-          <i data-lucide="arrow-down-to-line"></i>
-          Download CV
-        </a>
-      </div>
-    </div>
+  <!-- ===== NAV: brand + hamburger; full-screen menu below ===== -->
+  <header class="io-nav" id="top-nav">
     <a href="#top" class="io-nav__brand">
       <span class="io-nav__chip">IO</span>
       <span class="io-nav__name">Ivan Ong</span>
       <span class="io-nav__sub">· Operations / Data</span>
     </a>
-    <button class="io-nav__toggle" id="nav-toggle" aria-label="Toggle menu">
-      <i data-lucide="menu"></i>
-    </button>
+    <div class="io-nav__actions">
+      <a href="assets/Ivan_Ong_CV_Master.pdf" download target="_blank" rel="noopener"
+         class="io-btn io-btn--primary io-btn--sm io-nav__cv">
+        <i data-lucide="arrow-down-to-line"></i>
+        Download CV
+      </a>
+      <button class="io-nav__toggle" id="nav-toggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="fs-menu">
+        <span class="io-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="io-fsmenu" id="fs-menu" aria-label="Main menu" aria-hidden="true" inert>
+    <div class="io-fsmenu__inner" id="fs-menu-inner">
+      <p class="io-fsmenu__tag" data-reveal>Operations &rarr; Data</p>
+      <ul class="io-fsmenu__links">
+        <li data-reveal><a href="#work" class="io-fsmenu__link" data-alt="Case Studies">Work</a></li>
+        <li data-reveal><a href="#projects" class="io-fsmenu__link" data-alt="Operations">Projects</a></li>
+        <li data-reveal><a href="#about" class="io-fsmenu__link" data-alt="The Journey">About</a></li>
+        <li data-reveal><a href="#contact" class="io-fsmenu__link" data-alt="Let's Connect">Contact</a></li>
+      </ul>
+      <div class="io-fsmenu__foot" data-reveal>
+        <a href="assets/Ivan_Ong_CV_Master.pdf" download target="_blank" rel="noopener"
+           class="io-btn io-btn--secondary io-btn--sm">
+          <i data-lucide="arrow-down-to-line"></i> Download CV
+        </a>
+        <div class="io-fsmenu__rail">
+          <a href="mailto:IvanJTOng@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+          <a href="https://www.linkedin.com/in/ivan-ong-a6985319b" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        </div>
+        <span class="io-fsmenu__loc"><i data-lucide="map-pin"></i> Singapore &middot; Open to remote</span>
+      </div>
+    </div>
   </nav>
 
   <main id="main">
@@ -145,7 +162,7 @@
               <span class="io-eyebrow io-eyebrow--accent">Operations · Data · Analytics</span>
             </div>
             <h1 class="io-hero__title">
-              Transforming operations into insights that drive better decisions.
+              Transforming operations into insights that drive better decisions
             </h1>
             <p class="io-hero__sub">
               Ivan Ong is a Singapore-based operations professional who helps teams
@@ -305,7 +322,7 @@
             <span class="io-hairline"></span>
             <span class="io-eyebrow io-eyebrow--accent io-section__num">Selected work</span>
           </div>
-          <h2 class="io-section__title">Case studies.</h2>
+          <h2 class="io-section__title">Case studies</h2>
           <p class="io-section__sub">Automation, scheduling, and reporting work from Strategym and prior operations roles (2024–present) — anonymised, numbers are estimates — followed by coursework from the Specialist Diploma in Data Science at Singapore Polytechnic, marked as coursework below, using real public datasets with exact figures.</p>
         </div>
 
@@ -798,7 +815,7 @@
             <span class="io-hairline"></span>
             <span class="io-eyebrow io-eyebrow--accent io-section__num">Operational tools</span>
           </div>
-          <h2 class="io-section__title">Projects.</h2>
+          <h2 class="io-section__title">Projects</h2>
           <p class="io-section__sub">Operational tools, trackers, and a data analytics project — built from real operations needs using anonymised or dummy data.</p>
         </div>
 
@@ -906,7 +923,7 @@
             <span class="io-hairline"></span>
             <span class="io-eyebrow io-eyebrow--accent io-section__num">About</span>
           </div>
-          <h2 class="io-section__title">Operations rigour, brought to data.</h2>
+          <h2 class="io-section__title">Operations rigour, brought to data</h2>
         </div>
 
         <div class="io-about">
@@ -998,7 +1015,7 @@
             <span class="io-hairline"></span>
             <span class="io-eyebrow io-eyebrow--accent io-section__num">Toolkit</span>
           </div>
-          <h2 class="io-section__title">Skills &amp; tools.</h2>
+          <h2 class="io-section__title">Skills &amp; tools</h2>
           <p class="io-section__sub">
             Strong in Excel and Google Sheets for operations data. Actively building
             technical depth in SQL, Python, Power BI, and data pipeline foundations.
@@ -1145,7 +1162,7 @@
             <span class="io-hairline"></span>
             <span class="io-eyebrow io-eyebrow--accent io-section__num">By the numbers</span>
           </div>
-          <h2 class="io-section__title">Operational impact, in numbers.</h2>
+          <h2 class="io-section__title">Operational impact, in numbers</h2>
           <p class="io-section__sub">Estimates from anonymised operations work — directional, not absolute claims.</p>
         </div>
         <div class="io-metrics-grid">
@@ -1229,7 +1246,7 @@
             <span class="io-hairline"></span>
             <span class="io-eyebrow io-eyebrow--accent io-section__num">Contact</span>
           </div>
-          <h2 class="io-section__title">Let's connect.</h2>
+          <h2 class="io-section__title">Let's connect</h2>
           <p class="io-section__sub">Always open to connecting with fellow data and operations professionals, discussing process optimisation, or sharing insights on AI-driven analytics.</p>
         </div>
 
