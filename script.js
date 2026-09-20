@@ -10,10 +10,97 @@ function initIcons() {
 }
 initIcons();
 
-/* ── Mobile nav toggle ── */
+/* ── Full-screen menu ── */
 const navToggle = document.getElementById("nav-toggle");
-const navLinks  = document.getElementById("nav-links");
-navToggle?.addEventListener("click", () => navLinks?.classList.toggle("is-open"));
+const fsMenu    = document.getElementById("fs-menu");
+const fsInner   = document.getElementById("fs-menu-inner");
+const CLIP_CLOSED = "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)";
+const CLIP_OPEN   = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
+let menuOpen = false;
+const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Each big link holds two stacked rows of per-character spans: the real label, and a
+// data-alt label that rolls in on hover/focus. Only the real label is announced (aria-label).
+function charRow(text, cls) {
+  const row = document.createElement("span");
+  row.className = "io-fsmenu__row " + cls;
+  row.setAttribute("aria-hidden", "true");
+  [...text].forEach((ch, i) => {
+    const s = document.createElement("span");
+    s.className = "io-fsmenu__ch";
+    s.style.setProperty("--i", i);
+    s.textContent = ch;
+    row.appendChild(s);
+  });
+  return row;
+}
+document.querySelectorAll(".io-fsmenu__link").forEach(a => {
+  const word = a.textContent.trim();
+  const alt = a.dataset.alt || word;
+  a.setAttribute("aria-label", word);
+  a.textContent = "";
+  a.append(charRow(word, "io-fsmenu__row--main"), charRow(alt, "io-fsmenu__row--alt"));
+});
+
+function setMenuState(open) {
+  menuOpen = open;
+  navToggle?.setAttribute("aria-expanded", String(open));
+  navToggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  fsMenu?.setAttribute("aria-hidden", String(!open));
+  if (fsMenu) fsMenu.inert = !open;
+  document.getElementById("top-nav")?.classList.toggle("is-menu-open", open);
+  document.documentElement.classList.toggle("is-menu-open", open);
+}
+
+function openMenu() {
+  if (!fsMenu || menuOpen) return;
+  setMenuState(true);
+  lenis?.stop();
+  fsMenu.classList.add("is-open");
+  const items = fsMenu.querySelectorAll("[data-reveal]");
+  if (!window.gsap) { fsMenu.style.clipPath = CLIP_OPEN; return; }
+  gsap.killTweensOf([fsMenu, fsInner, items]);
+  if (prefersReduced()) {
+    gsap.set(items, { opacity: 1, y: 0 });
+    gsap.set(fsInner, { scale: 1, opacity: 1 });
+    gsap.fromTo(fsMenu, { clipPath: CLIP_OPEN, opacity: 0 }, { opacity: 1, duration: 0.2 });
+  } else {
+    gsap.fromTo(fsMenu, { clipPath: CLIP_CLOSED, opacity: 1 }, { clipPath: CLIP_OPEN, duration: 1.2, ease: "power4.inOut" });
+    gsap.fromTo(fsInner, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, delay: 0.45, ease: "power3.out" });
+    gsap.fromTo(items, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, delay: 0.5, ease: "power3.out" });
+  }
+  fsMenu.querySelector(".io-fsmenu__link")?.focus({ preventScroll: true });
+}
+
+function closeMenu({ restoreFocus = false } = {}) {
+  if (!fsMenu || !menuOpen) return;
+  setMenuState(false);
+  lenis?.start();
+  const done = () => {
+    fsMenu.classList.remove("is-open");
+    if (window.gsap) gsap.set(fsMenu, { clearProps: "opacity" });
+  };
+  if (!window.gsap) { fsMenu.style.clipPath = CLIP_CLOSED; done(); }
+  else if (prefersReduced()) {
+    gsap.to(fsMenu, { opacity: 0, duration: 0.2, onComplete: () => { fsMenu.style.clipPath = CLIP_CLOSED; done(); } });
+  } else {
+    gsap.to(fsInner, { scale: 0.9, opacity: 0, duration: 0.5, ease: "power2.in" });
+    gsap.to(fsMenu, { clipPath: CLIP_CLOSED, duration: 0.9, ease: "power4.inOut", onComplete: done });
+  }
+  if (restoreFocus) navToggle?.focus();
+}
+
+navToggle?.addEventListener("click", () => (menuOpen ? closeMenu({ restoreFocus: true }) : openMenu()));
+
+document.addEventListener("keydown", e => {
+  if (!menuOpen) return;
+  if (e.key === "Escape") { closeMenu({ restoreFocus: true }); return; }
+  if (e.key !== "Tab") return;
+  const stops = [navToggle, ...fsMenu.querySelectorAll("a[href]")].filter(Boolean);
+  const first = stops[0], last = stops[stops.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 /* ── Nav scroll state ── */
 const topNav = document.getElementById("top-nav");
@@ -38,7 +125,8 @@ function initLenis() {
 
 /* ── Smooth in-page anchor navigation via Lenis ── */
 function initAnchors() {
-  const NAV_OFFSET = -80;
+  // Wide screens scale the page shell with CSS zoom (see WIDE SCREENS in styles.css), so scale the offset too.
+  const navOffset = () => -80 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1);
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const hash = link.getAttribute("href");
     if (!hash || hash === "#") return;
@@ -46,9 +134,9 @@ function initAnchors() {
       const target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();
-      navLinks?.classList.remove("is-open");
+      closeMenu();
       if (lenis) {
-        lenis.scrollTo(target, { offset: NAV_OFFSET, duration: 1.1 });
+        lenis.scrollTo(target, { offset: navOffset(), duration: 1.1 });
       } else {
         target.scrollIntoView({ behavior: "smooth" });
       }
@@ -292,7 +380,7 @@ function initCursor() {
 
   /* Magnetic elements */
   const MAGNETIC = [
-    ".io-nav__link",
+    ".io-nav__toggle",
     ".io-btn",
     "button.io-case__cta",
     ".io-project",
