@@ -102,6 +102,19 @@ document.addEventListener("keydown", e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
+/* ── "What I do" marquee: clone the set once for a seamless loop (hover pauses it via CSS) ── */
+(function initCapabilities() {
+  const marquee = document.getElementById("cap-marquee");
+  if (!marquee) return;
+  [...marquee.children].forEach(item => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    clone.removeAttribute("role");
+    clone.removeAttribute("aria-label");
+    marquee.appendChild(clone);
+  });
+})();
+
 /* ── Nav scroll state ── */
 const topNav = document.getElementById("top-nav");
 if (topNav) {
@@ -212,7 +225,7 @@ function initAnimations() {
 
   /* ── Value strip ── */
   gsap.from(".io-value-item", {
-    opacity: 0, y: 32, duration: 0.7, stagger: 0.14, ease: "power3.out",
+    opacity: 0, y: 32, duration: 0.7, stagger: 0.08, ease: "power3.out",
     scrollTrigger: { trigger: ".io-value-strip", start: "top 82%" },
   });
 
