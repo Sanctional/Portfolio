@@ -97,6 +97,9 @@
   </style>
 </head>
 <body>
+  <!-- Aurora background (fixed, behind all sections) -->
+  <div class="io-aurora" aria-hidden="true"></div>
+
 
   <!-- Custom cursor (shown only on fine-pointer / non-touch devices via JS) -->
   <div id="io-cursor-dot"  aria-hidden="true"></div>
@@ -250,21 +253,52 @@
     </section>
 
     <!-- ===== VALUE STRIP ===== -->
-    <div class="io-value-strip">
-      <div class="io-value-item">
+    <!-- ===== WHAT I DO — carousel (scroll-snap; arrows in script.js) ===== -->
+    <!-- ===== WHAT I DO — right-to-left auto-scrolling marquee (clones + pause button in script.js) ===== -->
+    <div class="io-cap" role="region" aria-roledescription="carousel" aria-label="What I can do">
+      <div class="io-value-strip" id="cap-track">
+        <div class="io-cap__marquee" id="cap-marquee">
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="1 of 8">
         <div class="io-value-item__icon"><i data-lucide="file-bar-chart-2"></i></div>
         <p class="io-value-item__title">Operational Reporting</p>
         <p class="io-value-item__body">I build reporting workflows that turn raw operational records into decision-ready summaries — structured in Excel and Google Sheets.</p>
       </div>
-      <div class="io-value-item">
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="2 of 8">
         <div class="io-value-item__icon"><i data-lucide="calendar-check-2"></i></div>
         <p class="io-value-item__title">Scheduling &amp; Coordination</p>
         <p class="io-value-item__body">I coordinate complex programme operations — audit scheduling, manpower planning, compliance tracking across rotating teams.</p>
       </div>
-      <div class="io-value-item">
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="3 of 8">
         <div class="io-value-item__icon"><i data-lucide="git-merge"></i></div>
         <p class="io-value-item__title">Process Improvement</p>
         <p class="io-value-item__body">I find what's broken in data workflows and fix it — standardising inputs, reducing error rates, cutting manual processing time.</p>
+      </div>
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="4 of 8">
+        <div class="io-value-item__icon"><i data-lucide="zap"></i></div>
+        <p class="io-value-item__title">Workflow Automation</p>
+        <p class="io-value-item__body">I automate repetitive operations work — Google Apps Script pipelines that pull in leads, remove duplicates, and send instant Telegram alerts to sales teams.</p>
+      </div>
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="5 of 8">
+        <div class="io-value-item__icon"><i data-lucide="layout-dashboard"></i></div>
+        <p class="io-value-item__title">Dashboards &amp; KPI Tracking</p>
+        <p class="io-value-item__body">I build live Google Sheets dashboards that give clients a real-time view of their lead pipeline and revenue, with an automated weekly digest.</p>
+      </div>
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="6 of 8">
+        <div class="io-value-item__icon"><i data-lucide="sparkles"></i></div>
+        <p class="io-value-item__title">Data Cleaning &amp; Validation</p>
+        <p class="io-value-item__body">I turn messy inputs into one clean schema, then add validation and reconciliation checks — in one workflow, cutting the error rate from roughly 20% to 5%.</p>
+      </div>
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="7 of 8">
+        <div class="io-value-item__icon"><i data-lucide="phone-call"></i></div>
+        <p class="io-value-item__title">Client Outreach &amp; Sales Ops</p>
+        <p class="io-value-item__body">I support B2B client acquisition end to end — cold outreach, structured research briefs, and running the sales cycle from warm lead to close and handover.</p>
+      </div>
+        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="8 of 8">
+        <div class="io-value-item__icon"><i data-lucide="mic"></i></div>
+        <p class="io-value-item__title">Interviewing &amp; Content Production</p>
+        <p class="io-value-item__body">I host and produce a B2B podcast series — guest questionnaires, scheduling, on-set support, and coordinating edits through to release.</p>
+      </div>
+        </div>
       </div>
     </div>
 
