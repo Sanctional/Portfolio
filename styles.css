@@ -141,9 +141,8 @@ html {
 
 /* Film-grain overlay — fixed to the viewport (not the page), so it reads as
    a property of the screen rather than scrolling content. Pure CSS (an SVG
-   fractal-noise data URI), no image request. mix-blend-mode: overlay lets
-   it interact with whatever's underneath instead of just greying it out;
-   opacity is deliberately barely-there — this should register as "this
+   fractal-noise data URI), no image request. (No blend mode: mix-blend-mode over the whole viewport forces the page to be re-composited
+   on every scroll frame.) Opacity is deliberately barely-there — this should register as "this
    feels considered" on a viewer, never as a visible texture on its own. */
 body::after {
   content: '';
@@ -152,7 +151,6 @@ body::after {
   z-index: 9999;
   pointer-events: none;
   opacity: 0.035;
-  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -182,9 +180,9 @@ body::after {
 .io-section {
   padding-block: var(--section-pad);
   position: relative;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 66%, transparent) 0%, color-mix(in srgb, var(--bg-0-soft) 66%, transparent) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 58%, transparent) 0%, color-mix(in srgb, var(--bg-0-soft) 58%, transparent) 100%);
 }
-.io-section--alt { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 78%, transparent) 0%, color-mix(in srgb, var(--bg-1-soft) 78%, transparent) 100%); }
+.io-section--alt { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 70%, transparent) 0%, color-mix(in srgb, var(--bg-1-soft) 70%, transparent) 100%); }
 
 .io-section__head { margin-bottom: var(--space-16); max-width: 720px; }
 .io-section__eyebrow {
@@ -1299,7 +1297,7 @@ a.io-contact-meta__value:hover { color: var(--accent-1); }
 .io-footer {
   position: relative;
   padding-block: var(--space-12);
-  background: color-mix(in srgb, var(--bg-0) 66%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 58%, transparent);
 }
 .io-footer::before {
   content: '';
@@ -1351,7 +1349,7 @@ a.io-contact-meta__value:hover { color: var(--accent-1); }
 .io-value-strip {
   overflow: hidden;
   position: relative;
-  background: color-mix(in srgb, var(--bg-0) 66%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 58%, transparent);
   border-top: 1px solid var(--line-1);
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
@@ -1408,11 +1406,11 @@ a.io-contact-meta__value:hover { color: var(--accent-1); }
 }
 
 /* marquee wrapper */
-.io-cap { border-bottom: 1px solid var(--line-1); background: color-mix(in srgb, var(--bg-0) 66%, transparent); }
+.io-cap { border-bottom: 1px solid var(--line-1); background: color-mix(in srgb, var(--bg-0) 58%, transparent); }
 
 /* ===== PROCESS FLOW — a small infographic, not a wall of text ===== */
 .io-flow {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 66%, transparent) 0%, color-mix(in srgb, var(--bg-0-soft) 66%, transparent) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 58%, transparent) 0%, color-mix(in srgb, var(--bg-0-soft) 58%, transparent) 100%);
   border-bottom: 1px solid var(--line-1);
   padding: var(--space-10) 0;
 }
@@ -1555,46 +1553,44 @@ button.io-case__more { background: none; border: none; border-top: 1px solid var
 .io-has-cursor * { cursor: none !important; }
 
 /* ===== AURORA BACKGROUND =====
-   Ported from the 21st.dev "Aurora Background" (Aceternity): two layers of repeating
-   gradients (dark stripes over a colour band), blurred, with the second layer drifting
-   horizontally. Recoloured from blue/violet to the site's crimson/burgundy. It is fixed
-   to the viewport and sits behind every section; the sections are translucent so it
-   shows through. Masked to the top-right, as in the original. */
+   Ported from the 21st.dev "Aurora Background" (Aceternity): dark stripes over a colour
+   band, recoloured to the site's crimson/burgundy, fixed behind every section (sections
+   are translucent so it shows through), masked to the top-right and bottom-left.
+   Performance: the original animated background-position under a blur filter and a
+   blend mode, which repaints a full-screen layer every frame and made scrolling stutter.
+   Here the drifting layer only animates `transform` (compositor-only), with no blur and
+   no blend mode; the softness comes from the gradients themselves. */
 .io-aurora {
   position: fixed; inset: 0; z-index: -1;
   overflow: hidden; pointer-events: none;
+  contain: strict;
   --dark-stripes: repeating-linear-gradient(100deg, #000 0%, #000 7%, transparent 10%, transparent 12%, #000 16%);
   --aurora-bands: repeating-linear-gradient(100deg, #991B1B 10%, #B91C1C 15%, #5B1212 20%, #D2495A 25%, #7A1616 30%);
+  opacity: 0.8;
+  /* soft static crimson glow under the streaks (static = no per-frame cost) */
+  background:
+    radial-gradient(65% 55% at 96% 4%, rgba(185, 28, 28, 0.55), transparent 70%),
+    radial-gradient(55% 50% at 4% 96%, rgba(153, 27, 27, 0.42), transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, black 15%, transparent 78%), radial-gradient(ellipse at 0% 100%, black 0%, transparent 55%);
+  mask-image: radial-gradient(ellipse at 100% 0%, black 15%, transparent 78%), radial-gradient(ellipse at 0% 100%, black 0%, transparent 55%);
 }
 .io-aurora::before,
 .io-aurora::after {
   content: "";
-  position: absolute; inset: -10px;
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 200%;                                   /* two tiles side by side: shifting -50% is one seamless tile */
   background-image: var(--dark-stripes), var(--aurora-bands);
-  pointer-events: none;
+  background-size: 50% 100%, 50% 100%;
+  background-repeat: repeat-x;
 }
-.io-aurora::before {
-  background-size: 300%, 200%;
-  background-position: 50% 50%, 50% 50%;
-  filter: blur(10px);
-  opacity: 0.6;
-  will-change: transform;
-  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, black 15%, transparent 78%), radial-gradient(ellipse at 0% 100%, black 0%, transparent 55%);
-  mask-image: radial-gradient(ellipse at 100% 0%, black 15%, transparent 78%), radial-gradient(ellipse at 0% 100%, black 0%, transparent 55%);
-}
+.io-aurora::before { opacity: 0.8; }
 .io-aurora::after {
-  background-size: 200%, 100%;
-  mix-blend-mode: difference;
-  animation: io-aurora 90s linear infinite;
-  opacity: 0.6;
-  filter: blur(10px);
-  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, black 15%, transparent 78%), radial-gradient(ellipse at 0% 100%, black 0%, transparent 55%);
-  mask-image: radial-gradient(ellipse at 100% 0%, black 15%, transparent 78%), radial-gradient(ellipse at 0% 100%, black 0%, transparent 55%);
+  opacity: 0.5;
+  background-position: 25% 0, 25% 0;
+  will-change: transform;
+  animation: io-aurora 120s linear infinite;
 }
-@keyframes io-aurora {
-  from { background-position: 50% 50%, 50% 50%; }
-  to   { background-position: 350% 50%, 350% 50%; }
-}
+@keyframes io-aurora { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .io-aurora::after { animation: none; } }
 
 /* ===== WIDE SCREENS =====
