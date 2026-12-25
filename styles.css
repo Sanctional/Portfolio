@@ -603,10 +603,13 @@ a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--shadow-
   line-height: var(--lh-base);
   margin: 0 0 var(--space-6);
   text-wrap: pretty;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: none;
 }
+
+.io-about__label { margin: var(--space-8) 0 var(--space-3); font-size: 15px; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-creds { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.io-creds li { display: grid; gap: 2px; padding-left: var(--space-4); border-left: 2px solid var(--line-2); }
+.io-creds strong { font-size: 14px; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-creds span { font-size: 13px; line-height: 1.5; color: var(--fg-1); }
 
 @media (max-width: 800px) { .io-about { grid-template-columns: 1fr; gap: var(--space-8); } }
 
@@ -614,7 +617,7 @@ a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--shadow-
    Desktop: horizontal track, connecting line runs along the top, dots drop
    down into each node. Mobile: flips to a vertical track down the left edge —
    same markup, no JS, just a media query swapping which side the line runs. */
-.io-timeline { margin-top: var(--space-14); }
+.io-timeline { margin-top: 56px; }
 .io-timeline__track {
   display: flex;
   position: relative;
@@ -659,180 +662,27 @@ a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--shadow-
 .io-timeline__role { font-size: 14px; font-weight: var(--fw-semi); color: var(--fg-0); margin: 0 0 2px; line-height: 1.3; }
 .io-timeline__org  { font-size: 12.5px; color: var(--fg-1); margin: 0; line-height: 1.4; }
 
-/* Timeline hover card — pure CSS (:hover / :focus-within), same pattern as
-   the skill hover cards below. Shows a brief description of the role,
-   hides the instant the cursor leaves (opacity/pointer-events, not
-   display, so it animates both ways). Anchored to the node's own box
-   (left:0/right:0) so it never overflows the container at either end
-   of the row. */
-.io-timeline__popover {
-  position: absolute;
-  bottom: calc(100% + 14px);
-  left: 0;
-  right: 0;
-  max-width: 280px;
-  background: var(--bg-2);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-card);
-  padding: var(--space-4) var(--space-5);
-  box-shadow: var(--shadow-popover);
-  font-size: 12.5px;
-  color: var(--fg-1);
-  line-height: 1.55;
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
-  z-index: 20;
-}
-.io-timeline__popover::after {
-  content: '';
-  position: absolute;
-  top: 100%; left: 20px;
-  width: 10px; height: 10px;
-  background: var(--bg-2);
-  border-right: 1px solid var(--line-2);
-  border-bottom: 1px solid var(--line-2);
-  transform: translateY(-50%) rotate(45deg);
-}
-.io-timeline__node:hover .io-timeline__popover,
-.io-timeline__node:focus-within .io-timeline__popover {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
+.io-timeline__text { font-size: 13px; color: var(--fg-1); margin: var(--space-3) 0 0; line-height: 1.55; }
 
 @media (max-width: 720px) {
   .io-timeline__track { flex-direction: column; gap: var(--space-8); }
   .io-timeline__track::before { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
   .io-timeline__node { padding-top: 0; padding-left: var(--space-8); }
   .io-timeline__dot { top: 2px; left: 0; }
-  /* Hover doesn't really exist on touch — show the description inline
-     instead, same fallback used for skill cards. */
-  .io-timeline__popover { position: static; opacity: 1; transform: none; pointer-events: auto; box-shadow: none; border: none; border-top: 1px solid var(--line-1); border-radius: 0; margin-top: var(--space-3); padding: var(--space-3) 0 0; background: transparent; max-width: none; }
-  .io-timeline__popover::after { display: none; }
 }
 
 /* ===== SKILLS ===== */
-.io-skills--triple {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr 1fr;
-  gap: var(--space-10);
-}
-.io-skills__heading-row {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: var(--space-3); margin-bottom: var(--space-6);
-  padding-bottom: var(--space-3); border-bottom: 1px solid var(--line-1);
-}
-.io-skills__heading { margin: 0; }
-.io-skills__heading-meta { font-family: var(--font-mono); font-size: 12px; color: var(--fg-2); letter-spacing: 0.04em; }
-.io-skills__list { display: flex; flex-direction: column; gap: var(--space-3); }
-
-.io-skill {
-  position: relative;
-  display: flex; align-items: center; gap: var(--space-4);
-  min-height: 84px;
-  padding: var(--space-3) var(--space-4);
-  background: var(--bg-0); border: 1px solid var(--line-1);
-  border-radius: var(--radius-card);
-  transition: border-color var(--dur-2) var(--ease-out);
-}
-.io-skill:hover { border-color: var(--line-2); }
-.io-skill--learning { border-style: dashed; border-color: rgba(255,255,255,0.10); }
-.io-skill--learning:hover { border-color: rgba(255,255,255,0.20); }
-.io-skill__icon {
-  width: 36px; height: 36px; border-radius: 8px;
-  background: var(--bg-2); color: var(--accent-text);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.io-skill__icon--muted { color: var(--fg-1); }
-.io-skill__icon i { width: 20px; height: 20px; }
-.io-skill__text { min-width: 0; }
-.io-skill__label {
-  font-size: 14px; color: var(--fg-0); font-weight: var(--fw-medium);
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-}
-.io-skill__badge {
-  font-size: 9px; font-weight: var(--fw-semi); letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--fg-1); padding: 2px 7px;
-  border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line-1);
-}
-.io-skill__level { font-size: 11px; color: var(--fg-1); font-family: var(--font-mono); margin-top: 4px; line-height: 1.4; min-height: 2.8em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-/* Skill hover card — pure CSS (:hover / :focus-within), no JS. Shows on
-   hover or keyboard focus, hides the instant the cursor leaves the skill
-   row (opacity/pointer-events, not display, so it animates both ways). */
-.io-skill__popover {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: var(--space-5);
-  right: var(--space-5);
-  max-width: 320px;
-  background: var(--bg-2);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-card);
-  padding: var(--space-4) var(--space-5);
-  box-shadow: var(--shadow-popover);
-  font-size: 12.5px;
-  color: var(--fg-1);
-  line-height: 1.55;
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
-  z-index: 20;
-}
-.io-skill__popover::after {
-  content: '';
-  position: absolute;
-  top: 100%; left: 24px;
-  width: 10px; height: 10px;
-  background: var(--bg-2);
-  border-right: 1px solid var(--line-2);
-  border-bottom: 1px solid var(--line-2);
-  transform: translateY(-50%) rotate(45deg);
-}
-.io-skill:hover .io-skill__popover,
-.io-skill:focus-within .io-skill__popover,
-.io-pill:hover .io-skill__popover,
-.io-pill:focus-within .io-skill__popover {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-/* Centered variant — for pills, which are narrow and vary in width, so
-   left-edge anchoring (the skill-card default) would run off one side. */
-.io-skills__pills .io-pill { position: relative; }
-.io-skill__popover--center {
-  left: 50%; right: auto;
-  transform: translateX(-50%) translateY(6px);
-  width: max-content;
-}
-.io-pill:hover .io-skill__popover--center,
-.io-pill:focus-within .io-skill__popover--center {
-  transform: translateX(-50%) translateY(0);
-}
-.io-skill__popover--center::after { left: 50%; transform: translate(-50%, -50%) rotate(45deg); }
-@media (max-width: 700px) {
-  /* Scoped to skill CARDS only (.io-skill), not pills — pills stay hover/
-     focus-triggered since forcing a block of text into an inline-flex pill
-     would break its shape. Skill cards get the always-visible treatment
-     since hover doesn't really exist on touch. */
-  .io-skill .io-skill__popover { position: static; opacity: 1; transform: none; pointer-events: auto; box-shadow: none; border: none; border-top: 1px solid var(--line-1); border-radius: 0; margin-top: var(--space-3); padding: var(--space-3) 0 0; background: transparent; }
-  .io-skill .io-skill__popover::after { display: none; }
-}
-/* Segmented proficiency bar — discrete filled/unfilled blocks, not a fake
-   precise percentage. Strong = 4/5 filled, Learning = 2-3/5, deliberately
-   never a full 5/5 (keeps the "not claiming mastery" framing visual too). */
-.io-skill__bar { display: flex; gap: 3px; margin-top: 6px; }
-.io-skill__seg { width: 16px; height: 4px; border-radius: 2px; background: var(--line-2); }
-.io-skill__seg.is-filled { background: var(--fg-1); }
-.io-skills__col--strong .io-skill__seg.is-filled { background: var(--accent-1); }
-.io-skills__pills { display: grid; grid-template-columns: 1fr; gap: var(--space-3); }
-.io-skills__pills .io-pill { width: 100%; min-height: 44px; padding: 10px 14px; font-size: 12.5px; }
-
-@media (max-width: 1080px) { .io-skills--triple { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 800px)  { .io-skills--triple { grid-template-columns: 1fr; gap: var(--space-12); } }
+.io-skills { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: start; }
+.io-skills__heading { margin: 0; font-size: 18px; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-skills__meta { margin: 4px 0 var(--space-4); font-size: 13px; color: var(--fg-1); }
+.io-skills__list { margin: 0; border-top: 2px solid var(--line-2); }
+.io-skills__col--work .io-skills__list { border-top-color: var(--accent-1); }
+.io-skill { padding: 14px 0; border-bottom: 1px solid var(--line-1); }
+.io-skill dt { font-size: 15px; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-skill dt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+.io-skill dt span { font-size: 12px; font-weight: 400; color: var(--fg-1); }
+.io-skill dd { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--fg-1); text-wrap: pretty; }
+@media (max-width: 800px) { .io-skills { grid-template-columns: 1fr; } }
 
 /* ===== CASE STUDIES ===== */
 .io-cases {
@@ -1205,8 +1055,6 @@ button.io-case__more { background: none; border: none; border-top: 1px solid var
 }
 
 /* ===== SKILLS — strong column accent ===== */
-.io-skills__col--strong .io-skill       { border-color: rgba(153, 27, 27, 0.18); }
-.io-skills__col--strong .io-skill__icon { background: var(--accent-tint); color: var(--accent-text); }
 
 /* ===== CUSTOM CURSOR ===== */
 #io-cursor-dot,
