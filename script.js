@@ -190,6 +190,9 @@ function initAnimations() {
     .fromTo(".io-hero__sub",
       { opacity: 0, y: 28 },
       { opacity: 1, y: 0, duration: 0.75 }, "-=0.5")
+    .fromTo([".io-hero__proof", ".io-chart"],
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.65 }, "-=0.45")
     .fromTo(".io-hero__ctas",
       { opacity: 0, y: 16 },
       { opacity: 1, y: 0, duration: 0.55 }, "-=0.45")
