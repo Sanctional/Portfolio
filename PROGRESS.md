@@ -1084,6 +1084,7 @@ All pushed live with Ivan's explicit go-ahead each time. Commits: `7a2e766`, `93
 - 2026-12-26: new first screen. Headline "Operations Manager moving into data analytics", short proof line, and a static SVG line chart (`.io-chart`) of BTO launch prices with a yearly table. Page descriptions updated to match. Podcast entry reworded.
 - 2026-12-26: lead-alert case study is now a full-width featured card (`.io-case--feature`) with a five-step flow (`.io-flow`) and Before / Now / My part.
 - 2026-12-26: coursework cards show a small real chart (`.io-mini`, `.io-bars`) and a visible GitHub link. Card click handler ignores links.
+- 2026-12-26: About rewritten with study list and visible timeline details; Skills is now two lists (used at work / still learning) with no level bars or hover cards.
 - Checked at 375 / 1024 / 1440: no sideways scroll, all 7 pop-ups open and close, no console errors.
 
 ---

@@ -245,11 +245,7 @@ function initAnimations() {
   /* ── Skills ── */
   gsap.from(".io-skill", {
     opacity: 0, y: 22, duration: 0.55, stagger: 0.07, ease: "power3.out",
-    scrollTrigger: { trigger: ".io-skills--triple", start: "top 78%" },
-  });
-  gsap.from(".io-skills__pills .io-pill", {
-    opacity: 0, scale: 0.86, duration: 0.45, stagger: 0.07, ease: "back.out(1.5)",
-    scrollTrigger: { trigger: ".io-skills__pills", start: "top 84%" },
+    scrollTrigger: { trigger: ".io-skills", start: "top 78%" },
   });
 
   /* ── Contact ── */
