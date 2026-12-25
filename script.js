@@ -441,7 +441,8 @@ function initModals() {
   }
 
   document.querySelectorAll(".io-case[data-modal]").forEach(card => {
-    card.addEventListener("click", () => {
+    card.addEventListener("click", e => {
+      if (e.target.closest("a")) return; // GitHub links open on their own
       const modal = document.getElementById(card.dataset.modal);
       if (!modal || modal.classList.contains("is-open")) return;
       const cta = card.querySelector(".io-case__cta");
