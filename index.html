@@ -92,8 +92,7 @@
     .io-hero__title,
     .io-hero__sub,
     .io-hero__ctas,
-    .io-hero__meta,
-    .io-hero__visual { opacity: 0; }
+    .io-hero__meta { opacity: 0; }
   </style>
 </head>
 <body>
@@ -157,7 +156,7 @@
     <section id="top" class="io-hero">
       <div class="io-hero__glow" aria-hidden="true"></div>
       <div class="io-container">
-        <div class="io-hero__inner">
+        <div class="io-hero__inner io-hero__inner--solo">
 
           <div class="io-hero__copy">
             <div class="io-hero__eyebrow">
@@ -193,157 +192,9 @@
             </div>
           </div>
 
-          <div class="io-hero__visual" aria-hidden="true">
-            <div class="io-hv">
-              <div class="io-hv__glow"></div>
-              <div class="io-hv__grid"></div>
-              <div class="io-hv__scans"><span></span><span></span><span></span></div>
-              <div class="io-hv__corner io-hv__corner--tr"></div>
-              <div class="io-hv__corner io-hv__corner--bl"></div>
-
-              <div class="io-hv__card io-hv__main">
-                <div class="io-hv__panel-head">
-                  <span class="io-hv__hairline"></span>
-                  <span class="io-hv__panel-label">Operations · weekly</span>
-                  <span class="io-hv__live"><span class="io-hv__live-dot"></span> Snapshot</span>
-                </div>
-                <div class="io-hv__stat-row">
-                  <div class="io-hv__stat-meta">
-                    <div class="io-hv__stat-label">Records / month</div>
-                  </div>
-                  <div class="io-hv__stat-value">1,000<span class="io-hv__stat-plus">+</span></div>
-                </div>
-                <div class="io-hv__divider"></div>
-                <div class="io-hv__stat-row">
-                  <div class="io-hv__stat-meta">
-                    <div class="io-hv__stat-label">Avg cycle time</div>
-                    <div class="io-hv__stat-delta io-hv__stat-delta--good"><i data-lucide="trending-down"></i> -12%</div>
-                  </div>
-                  <div class="io-hv__stat-value">2.4<span class="io-hv__stat-unit">h</span></div>
-                </div>
-                <div class="io-hv__divider"></div>
-                <div class="io-hv__stat-row">
-                  <div class="io-hv__stat-meta">
-                    <div class="io-hv__stat-label">Audits resolved</div>
-                    <div class="io-hv__stat-delta"><i data-lucide="check"></i> on track</div>
-                  </div>
-                  <div class="io-hv__stat-value">350<span class="io-hv__stat-plus">+</span></div>
-                </div>
-              </div>
-
-              <div class="io-hv__card io-hv__float">
-                <div class="io-hv__float-head">
-                  <span class="io-hv__float-label">Workflows</span>
-                  <span class="io-hv__float-pill">active</span>
-                </div>
-                <div class="io-hv__float-value">12</div>
-                <div class="io-hv__float-bars">
-                  <span style="height:42%"></span><span style="height:62%"></span>
-                  <span style="height:48%"></span><span style="height:78%"></span>
-                </div>
-                <div class="io-hv__float-foot">
-                  <i data-lucide="trending-up"></i><span>+4 this week</span>
-                </div>
-              </div>
-            </div>
           </div>
-
-        </div>
       </div>
     </section>
-
-    <!-- ===== VALUE STRIP ===== -->
-    <!-- ===== WHAT I DO — carousel (scroll-snap; arrows in script.js) ===== -->
-    <!-- ===== WHAT I DO — right-to-left auto-scrolling marquee (clones + pause button in script.js) ===== -->
-    <div class="io-cap" role="region" aria-roledescription="carousel" aria-label="What I can do">
-      <div class="io-value-strip" id="cap-track">
-        <div class="io-cap__marquee" id="cap-marquee">
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="1 of 8">
-        <div class="io-value-item__icon"><i data-lucide="file-bar-chart-2"></i></div>
-        <p class="io-value-item__title">Operational Reporting</p>
-        <p class="io-value-item__body">I build reporting workflows that turn raw operational records into decision-ready summaries — structured in Excel and Google Sheets.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="2 of 8">
-        <div class="io-value-item__icon"><i data-lucide="calendar-check-2"></i></div>
-        <p class="io-value-item__title">Scheduling &amp; Coordination</p>
-        <p class="io-value-item__body">I coordinate complex programme operations — audit scheduling, manpower planning, compliance tracking across rotating teams.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="3 of 8">
-        <div class="io-value-item__icon"><i data-lucide="git-merge"></i></div>
-        <p class="io-value-item__title">Process Improvement</p>
-        <p class="io-value-item__body">I find what's broken in data workflows and fix it — standardising inputs, reducing error rates, cutting manual processing time.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="4 of 8">
-        <div class="io-value-item__icon"><i data-lucide="zap"></i></div>
-        <p class="io-value-item__title">Workflow Automation</p>
-        <p class="io-value-item__body">I automate repetitive operations work — Google Apps Script pipelines that pull in leads, remove duplicates, and send instant Telegram alerts to sales teams.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="5 of 8">
-        <div class="io-value-item__icon"><i data-lucide="layout-dashboard"></i></div>
-        <p class="io-value-item__title">Dashboards &amp; KPI Tracking</p>
-        <p class="io-value-item__body">I build live Google Sheets dashboards that give clients a real-time view of their lead pipeline and revenue, with an automated weekly digest.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="6 of 8">
-        <div class="io-value-item__icon"><i data-lucide="sparkles"></i></div>
-        <p class="io-value-item__title">Data Cleaning &amp; Validation</p>
-        <p class="io-value-item__body">I turn messy inputs into one clean schema, then add validation and reconciliation checks — in one workflow, cutting the error rate from roughly 20% to 5%.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="7 of 8">
-        <div class="io-value-item__icon"><i data-lucide="phone-call"></i></div>
-        <p class="io-value-item__title">Client Outreach &amp; Sales Ops</p>
-        <p class="io-value-item__body">I support B2B client acquisition end to end — cold outreach, structured research briefs, and running the sales cycle from warm lead to close and handover.</p>
-      </div>
-        <div class="io-value-item" role="group" aria-roledescription="slide" aria-label="8 of 8">
-        <div class="io-value-item__icon"><i data-lucide="mic"></i></div>
-        <p class="io-value-item__title">Interviewing &amp; Content Production</p>
-        <p class="io-value-item__body">I host and produce a B2B podcast series — guest questionnaires, scheduling, on-set support, and coordinating edits through to release.</p>
-      </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== PROCESS FLOW — how the case studies below actually get built ===== -->
-    <div class="io-flow">
-      <div class="io-container">
-        <div class="io-flow__steps">
-          <div class="io-flow__step">
-            <div class="io-flow__icon"><i data-lucide="database"></i></div>
-            <div class="io-flow__text">
-              <span class="io-flow__num">01</span>
-              <p class="io-flow__label">Collect</p>
-              <p class="io-flow__desc">Pull raw records from forms, sheets, and lead sources into one place</p>
-            </div>
-          </div>
-          <div class="io-flow__arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-          <div class="io-flow__step">
-            <div class="io-flow__icon"><i data-lucide="sparkles"></i></div>
-            <div class="io-flow__text">
-              <span class="io-flow__num">02</span>
-              <p class="io-flow__label">Clean &amp; Validate</p>
-              <p class="io-flow__desc">Standardise formats, dedupe records, catch errors before they spread</p>
-            </div>
-          </div>
-          <div class="io-flow__arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-          <div class="io-flow__step">
-            <div class="io-flow__icon"><i data-lucide="workflow"></i></div>
-            <div class="io-flow__text">
-              <span class="io-flow__num">03</span>
-              <p class="io-flow__label">Automate</p>
-              <p class="io-flow__desc">Build the pipeline or dashboard that keeps it running without manual work</p>
-            </div>
-          </div>
-          <div class="io-flow__arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></div>
-          <div class="io-flow__step">
-            <div class="io-flow__icon"><i data-lucide="line-chart"></i></div>
-            <div class="io-flow__text">
-              <span class="io-flow__num">04</span>
-              <p class="io-flow__label">Report &amp; Decide</p>
-              <p class="io-flow__desc">Turn the output into a view teams can actually act on</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- ============================================================
          SECTION: SELECTED WORK (case studies)
@@ -371,7 +222,7 @@
             <h3 class="io-case__title">Lead Notification &amp; Data Pipeline Automation</h3>
             <div class="io-case__metric">
               <span class="io-case__metric-num">15–30min</span>
-              <span class="io-case__metric-label">automated lead sync interval, live across 3 clients</span>
+              <span class="io-case__metric-label">for a new lead to reach the sales team</span>
             </div>
             <p class="io-case__blurb">Extended and customised a Google Apps Script pipeline that pulls Facebook leads into a live sheet, deduplicates them, and pushes instant Telegram alerts to sales teams.</p>
             <div class="io-case__row">
@@ -406,14 +257,13 @@
                     <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
                     <div class="io-case__tools"><span class="io-pill io-pill--sm">Google Apps Script</span><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Telegram Bot API</span><span class="io-pill io-pill--sm">Facebook Lead Ads API</span></div>
                   </div>
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">3 client systems live · syncs every 15–30 min</p></div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">Syncs every 15–30 min</p></div>
                 </div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
                   <ul class="io-impact">
-                    <li><i data-lucide="check"></i><span>Eliminated manual Facebook polling and duplicate lead handling across all 3 clients</span></li>
+                    <li><i data-lucide="check"></i><span>Eliminated manual Facebook polling and duplicate lead handling</span></li>
                     <li><i data-lucide="check"></i><span>Sales teams alerted within minutes of a new lead instead of manual checks</span></li>
                     <li><i data-lucide="check"></i><span>Running continuously in production since deployment</span></li>
-                    <li><i data-lucide="check"></i><span>Contributed to one client roughly doubling monthly revenue over the period the system was in active use — built the automation behind it and was personally involved in their initial sales launch; their own team has run sales independently since</span></li>
                   </ul>
                 </div>
               </div>
@@ -429,10 +279,10 @@
             </div>
             <h3 class="io-case__title">Sales Pipeline &amp; Revenue Dashboard</h3>
             <div class="io-case__metric">
-              <span class="io-case__metric-num">3</span>
-              <span class="io-case__metric-label">clients running the dashboard live, built from scratch</span>
+              <span class="io-case__metric-num">Weekly</span>
+              <span class="io-case__metric-label">automatic digest, no manual compiling</span>
             </div>
-            <p class="io-case__blurb">Designed and built a Google Sheets sales dashboard from the ground up, giving each client a live view of lead pipeline and revenue with an automated weekly digest.</p>
+            <p class="io-case__blurb">A Google Sheets sales dashboard I designed, tested and run, with AI writing the code. It gives each client a live view of lead pipeline and revenue with an automated weekly digest.</p>
             <div class="io-case__row">
               <div class="io-case__tools">
                 <span class="io-pill io-pill--sm">Google Sheets</span>
@@ -459,20 +309,19 @@
               <div class="io-modal__body">
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Pipeline and revenue numbers already existed in the underlying data but required manual digging to surface — no consistent, readable view for clients or the internal team.</p></div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>There was no single place to check lead pipeline health or revenue trends; reporting was manual and irregular.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built the dashboard structure from scratch — formulas, conditional formatting, named ranges, and a structured layout — then wired an automated weekly digest via Apps Script so it fires without manual compilation.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Designed the dashboard structure — formulas, conditional formatting, named ranges, and a structured layout — then wired an automated weekly digest via Apps Script so it fires without manual compilation.</p></div>
                 <div class="io-modal__meta">
                   <div class="io-modal__meta-col">
                     <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
                     <div class="io-case__tools"><span class="io-pill io-pill--sm">Google Sheets</span><span class="io-pill io-pill--sm">Google Apps Script</span></div>
                   </div>
-                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">Live across 3 clients · automated weekly digest</p></div>
+                  <div class="io-modal__meta-col"><span class="io-eyebrow io-eyebrow--neutral">Data scale</span><p class="io-mono io-modal__scale">Automated weekly digest</p></div>
                 </div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
                   <ul class="io-impact">
                     <li><i data-lucide="check"></i><span>Data that previously required manual interpretation is now visible in one view</span></li>
                     <li><i data-lucide="check"></i><span>Weekly digest fires automatically — no manual compilation required</span></li>
                     <li><i data-lucide="check"></i><span>Gave the team a consistent basis for client reporting and internal decision-making</span></li>
-                    <li><i data-lucide="check"></i><span>Supported one client roughly doubling monthly revenue over the period the dashboard was in active use — provided the visibility behind it and was personally involved in their initial sales launch; their own team has run sales independently since</span></li>
                   </ul>
                 </div>
               </div>
@@ -739,7 +588,7 @@
                 <div class="io-mono io-case__tag">COURSEWORK · WORKFORCE ANALYSIS</div>
               </div>
               <div class="io-modal__body">
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Completed individually as 40% of the IT8701 Introduction to Programming for Data Science module (Specialist Diploma in Data Science, Data Engineering, Singapore Polytechnic) — pandas, matplotlib, seaborn, SQLAlchemy, and a local PostgreSQL database, live-fetching data directly from data.gov.sg's REST API rather than downloaded CSVs.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Completed individually for the Introduction to Programming for Data Science module (Specialist Diploma in Data Science, Data Engineering, Singapore Polytechnic) — pandas, matplotlib, seaborn, SQLAlchemy, and a local PostgreSQL database, live-fetching data directly from data.gov.sg's REST API rather than downloaded CSVs.</p></div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Three labour-market datasets — quarterly unemployment (1992–2026), annual employment by sector (2001–2025), and labour force status by age (1991–2025) — needed reshaping from wide to long format, merging, and writing to a real relational database, while every headline claim in the final analysis had to hold up under independent scrutiny.</p></div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built the full pipeline — live pagination against the data.gov.sg REST API, pd.melt() to reshape wide sector data, pd.to_numeric(errors='coerce') for type coercion, and a SQLAlchemy write/read round-trip to PostgreSQL, independently verified via psql. Ran an independent review pass against the actual notebook code, which surfaced 5 real issues before submission — including a false sub-sector-sum claim, headline percentages with no computed code behind them, and a database exception-handling gap — all fixed and reverified against fresh live data.</p></div>
                 <div class="io-modal__meta">
@@ -838,117 +687,27 @@
     </section>
 
     <!-- ============================================================
-         SECTION: OPERATIONAL TOOLS (projects)
-         To add a project: copy one .io-project card. Its number prints
-         automatically via the CSS counter (.io-project__num).
+         SECTION: ALSO DID (short list)
+         To add an item: copy one <li>.
          ============================================================ -->
     <section id="projects" class="io-section">
       <div class="io-container">
         <div class="io-section__head">
           <div class="io-section__eyebrow">
             <span class="io-hairline"></span>
-            <span class="io-eyebrow io-eyebrow--accent io-section__num">Operational tools</span>
+            <span class="io-eyebrow io-eyebrow--accent io-section__num">Other work</span>
           </div>
-          <h2 class="io-section__title">Projects</h2>
-          <p class="io-section__sub">Operational tools, trackers, and a data analytics project — built from real operations needs using anonymised or dummy data.</p>
+          <h2 class="io-section__title">Also did</h2>
         </div>
-
-        <div class="io-projects">
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Internal File Sync Automation</h3>
-            <p class="io-project__blurb">A Bash script built from scratch, with AI-assisted development, to sync working files between two machines via a NAS — with conflict detection that flags a newer destination file for manual review instead of overwriting it.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">Bash</span>
-              <span class="io-pill io-pill--sm">Shell Scripting</span>
-              <span class="io-pill io-pill--sm">Automation</span>
-              <span class="io-pill io-pill--sm">AI-Assisted Development</span>
-            </div>
-          </article>
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Payment &amp; Claims Verification Tracker</h3>
-            <p class="io-project__blurb">A verification workflow for payment and claims processing that introduced structured checks and reconciliation steps, reducing the error rate from approximately 20% to 5%.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">Excel</span>
-              <span class="io-pill io-pill--sm">Google Sheets</span>
-              <span class="io-pill io-pill--sm">Reconciliation</span>
-              <span class="io-pill io-pill--sm">Data Validation</span>
-            </div>
-          </article>
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Rostering Rebuild — National Service Operations</h3>
-            <p class="io-project__blurb">A self-taught Excel rebuild of an outdated rostering process during national service operations — reduced double-rostering, identity-field errors, and deployment conflicts through validation rules and a single source of truth.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">Excel</span>
-              <span class="io-pill io-pill--sm">Data Validation</span>
-              <span class="io-pill io-pill--sm">Scheduling</span>
-              <span class="io-pill io-pill--sm">Process Improvement</span>
-            </div>
-          </article>
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Operational Metrics — Exploratory Data Analysis</h3>
-            <p class="io-project__blurb">An exploratory data analysis of anonymised operational datasets — SQL for data extraction and transformation, R for statistical processing and pattern analysis, and Power BI and Tableau for the final interactive dashboard. Currently expanding these methodologies through a Specialist Diploma in Data Science (Data Engineering) at Singapore Polytechnic.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">SQL</span>
-              <span class="io-pill io-pill--sm">Python</span>
-              <span class="io-pill io-pill--sm">R</span>
-              <span class="io-pill io-pill--sm">Power BI</span>
-              <span class="io-pill io-pill--sm">Tableau</span>
-            </div>
-          </article>
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Management &amp; Townhall Reporting Pack</h3>
-            <p class="io-project__blurb">Operational summaries and reporting packs prepared for management reviews and townhall presentations — translating raw operational records into decision-ready highlights.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">Excel</span>
-              <span class="io-pill io-pill--sm">PowerPoint</span>
-              <span class="io-pill io-pill--sm">Reporting</span>
-              <span class="io-pill io-pill--sm">Operations Analytics</span>
-            </div>
-          </article>
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Client Outreach &amp; Sales Launch Operations</h3>
-            <p class="io-project__blurb">End-to-end outreach and sales operations for a B2B client-acquisition programme — cold outreach, structured research briefs, and running the full sales cycle from warm lead through close and handover. In one structured launch event, closed several sales end to end — warm lead call through in-person meeting to close — contributing several thousand SGD in new member revenue for that client that month.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">Cold Outreach</span>
-              <span class="io-pill io-pill--sm">Sales</span>
-              <span class="io-pill io-pill--sm">Client Research</span>
-              <span class="io-pill io-pill--sm">Google Sheets</span>
-            </div>
-          </article>
-
-          <article class="io-project">
-            <span class="io-project__num"></span>
-            <h3 class="io-project__title">Podcast Interviewing &amp; Production</h3>
-            <p class="io-project__blurb">Interviewer and on-camera host for a B2B podcast series featuring gym owners and founders — 6+ episodes recorded to date. Owned production end to end: pre-production scheduling, custom guest questionnaires, on-set support, and coordinating edits through to release.</p>
-            <div class="io-project__tools">
-              <span class="io-pill io-pill--sm">On-Camera Interviewing</span>
-              <span class="io-pill io-pill--sm">Guest Research</span>
-              <span class="io-pill io-pill--sm">Production Coordination</span>
-              <span class="io-pill io-pill--sm">Google Docs</span>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="io-projects__note">
-          <i data-lucide="info"></i>
-          Project samples are being prepared with anonymised data and documentation.
-        </p>
+        <ul class="io-also">
+          <li><strong>Rostering rebuild</strong><span>National Service, Excel. Less double-rostering and fewer deployment conflicts.</span></li>
+          <li><strong>Payment and claims checks</strong><span>Error rate down from about 20% to 5% (estimate).</span></li>
+          <li><strong>Podcast</strong><span>Interviewer and producer for a B2B series, from guest questionnaires to final edits.</span></li>
+          <li><strong>Client outreach</strong><span>Appointment setting, consultations and handover for client launches.</span></li>
+          <li><strong>File sync script</strong><span>Built with AI. Flags conflicts instead of overwriting files.</span></li>
+        </ul>
       </div>
     </section>
-
     <!-- ===== ABOUT ===== -->
     <section id="about" class="io-section io-section--alt">
       <div class="io-container">
@@ -1136,7 +895,7 @@
                   <div class="io-skill__bar" aria-hidden="true"><span class="io-skill__seg is-filled"></span><span class="io-skill__seg is-filled"></span><span class="io-skill__seg is-filled"></span><span class="io-skill__seg"></span><span class="io-skill__seg"></span></div>
                   <div class="io-skill__level">Trigger Logic · Telegram Bot API · Facebook Lead Ads API</div>
                 </div>
-                <div class="io-skill__popover">Real production experience — extended and customised the Lead Management System's Apps Script codebase across 3 client accounts, and wired up Telegram Bot API and Facebook Lead Ads API notifications.</div>
+                <div class="io-skill__popover">Real production experience — extended and customised the Lead Management System's Apps Script codebase, and wired up Telegram Bot API and Facebook Lead Ads API notifications.</div>
               </div>
               <div class="io-skill io-skill--learning" tabindex="0">
                 <div class="io-skill__icon io-skill__icon--muted"><i data-lucide="terminal"></i></div>
@@ -1145,7 +904,7 @@
                   <div class="io-skill__bar" aria-hidden="true"><span class="io-skill__seg is-filled"></span><span class="io-skill__seg is-filled"></span><span class="io-skill__seg is-filled"></span><span class="io-skill__seg"></span><span class="io-skill__seg"></span></div>
                   <div class="io-skill__level">Sync Scripts · AI-Assisted Development</div>
                 </div>
-                <div class="io-skill__popover">Built a NAS file-sync script from scratch, with AI-assisted development — designed the conflict-detection logic and exclusion rules myself. First real hands-on shell scripting project.</div>
+                <div class="io-skill__popover">Built a NAS file-sync script with AI-assisted development — designed the conflict-detection logic and exclusion rules myself. First real hands-on shell scripting project.</div>
               </div>
             </div>
           </div>
@@ -1188,92 +947,8 @@
       </div>
     </section>
 
-    <!-- ===== METRICS ===== -->
-    <section id="metrics" class="io-section io-section--alt">
-      <div class="io-container">
-        <div class="io-section__head">
-          <div class="io-section__eyebrow">
-            <span class="io-hairline"></span>
-            <span class="io-eyebrow io-eyebrow--accent io-section__num">By the numbers</span>
-          </div>
-          <h2 class="io-section__title">Operational impact, in numbers</h2>
-          <p class="io-section__sub">Estimates from anonymised operations work — directional, not absolute claims.</p>
-        </div>
-        <div class="io-metrics-grid">
-          <div class="io-metric" data-metric-value="350" data-metric-suffix="+">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Monthly sessions</span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">350</span><span class="io-metric__suffix">+</span></div>
-            <div class="io-metric__caption">audits coordinated or supported each month</div>
-          </div>
-          <div class="io-metric" data-metric-value="1000" data-metric-suffix="+">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Records / month</span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">1,000</span><span class="io-metric__suffix">+</span></div>
-            <div class="io-metric__caption">operational records handled per cycle</div>
-          </div>
-          <div class="io-metric" data-metric-value="20" data-metric-suffix="%">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Scheduling</span>
-              <span class="io-metric__trend"><i data-lucide="trending-up"></i></span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">20</span><span class="io-metric__suffix">%</span></div>
-            <div class="io-metric__caption">estimated improvement in scheduling efficiency</div>
-          </div>
-          <div class="io-metric" data-metric-value="30" data-metric-suffix="%">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Disruptions</span>
-              <span class="io-metric__trend"><i data-lucide="trending-down"></i></span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">30</span><span class="io-metric__suffix">%</span></div>
-            <div class="io-metric__caption">estimated reduction in session disruptions</div>
-          </div>
-          <div class="io-metric" data-metric-value="40" data-metric-suffix="%">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Manual workload</span>
-              <span class="io-metric__trend"><i data-lucide="trending-down"></i></span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">40</span><span class="io-metric__suffix">%</span></div>
-            <div class="io-metric__caption">estimated reduction via automation and standardisation</div>
-          </div>
-          <div class="io-metric" data-metric-value="3" data-metric-suffix="">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Live systems</span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">3</span><span class="io-metric__suffix"></span></div>
-            <div class="io-metric__caption">client automation systems running in production</div>
-          </div>
-          <div class="io-metric" data-metric-value="75" data-metric-suffix="+">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Outreach pipeline</span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">75</span><span class="io-metric__suffix">+</span></div>
-            <div class="io-metric__caption">B2B prospects actively managed in outreach pipeline</div>
-          </div>
-          <div class="io-metric" data-metric-value="2" data-metric-suffix="x">
-            <div class="io-metric__top">
-              <span class="io-metric__index"></span>
-              <span class="io-metric__label">Revenue growth</span>
-              <span class="io-metric__trend"><i data-lucide="trending-up"></i></span>
-            </div>
-            <div class="io-metric__value"><span class="io-metric__num">2</span><span class="io-metric__suffix">x</span></div>
-            <div class="io-metric__caption">roughly, at a client on the lead automation and dashboard systems</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== CONTACT ===== -->
-    <section id="contact" class="io-section">
+    <section id="contact" class="io-section io-section--alt">
       <div class="io-container">
         <div class="io-section__head">
           <div class="io-section__eyebrow">

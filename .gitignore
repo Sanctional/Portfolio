@@ -36,3 +36,14 @@ project-backup/
 # Environment / secrets (safety net)
 .env
 .env.local
+
+# --- secrets (added 21 Oct 2026) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+*serviceaccount*.json
+*.code-workspace

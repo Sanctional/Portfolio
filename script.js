@@ -102,19 +102,6 @@ document.addEventListener("keydown", e => {
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
 
-/* ── "What I do" marquee: clone the set once for a seamless loop (hover pauses it via CSS) ── */
-(function initCapabilities() {
-  const marquee = document.getElementById("cap-marquee");
-  if (!marquee) return;
-  [...marquee.children].forEach(item => {
-    const clone = item.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    clone.removeAttribute("role");
-    clone.removeAttribute("aria-label");
-    marquee.appendChild(clone);
-  });
-})();
-
 /* ── Nav scroll state ── */
 const topNav = document.getElementById("top-nav");
 if (topNav) {
@@ -208,29 +195,16 @@ function initAnimations() {
       { opacity: 1, y: 0, duration: 0.55 }, "-=0.45")
     .fromTo(".io-hero__meta",
       { opacity: 0 },
-      { opacity: 1, duration: 0.5 }, "-=0.35")
-    .fromTo(".io-hero__visual",
-      { opacity: 0, x: 40 },
-      { opacity: 1, x: 0, duration: 1.0 }, "-=0.8");
+      { opacity: 1, duration: 0.5 }, "-=0.35");
 
   /* ── Hero parallax (scrub — bidirectional by nature) ── */
   gsap.to(".io-hero__glow", {
     yPercent: -30, ease: "none",
     scrollTrigger: { trigger: ".io-hero", start: "top top", end: "bottom top", scrub: true },
   });
-  gsap.to(".io-hero__visual", {
-    y: -40, ease: "none",
-    scrollTrigger: { trigger: ".io-hero", start: "top top", end: "bottom top", scrub: 1.8 },
-  });
-
-  /* ── Value strip ── */
-  gsap.from(".io-value-item", {
-    opacity: 0, y: 32, duration: 0.7, stagger: 0.08, ease: "power3.out",
-    scrollTrigger: { trigger: ".io-value-strip", start: "top 82%" },
-  });
 
   /* ── Section heads — uniform cadence across all sections ── */
-  ["#work", "#projects", "#about", "#skills", "#metrics", "#contact"].forEach(sel => {
+  ["#work", "#projects", "#about", "#skills", "#contact"].forEach(sel => {
     gsap.from(`${sel} .io-section__head`, {
       opacity: 0, y: 28, duration: 0.75, ease: "power3.out",
       scrollTrigger: { trigger: `${sel} .io-section__head`, start: "top 84%" },
@@ -255,12 +229,6 @@ function initAnimations() {
     );
   });
 
-  /* ── Projects ── */
-  gsap.from(".io-project", {
-    opacity: 0, y: 36, duration: 0.65, stagger: 0.11, ease: "power3.out",
-    scrollTrigger: { trigger: ".io-projects", start: "top 78%" },
-  });
-
   /* ── About ── */
   gsap.from(".io-about__photo", {
     opacity: 0, y: 44, duration: 0.8, ease: "power3.out",
@@ -279,32 +247,6 @@ function initAnimations() {
   gsap.from(".io-skills__pills .io-pill", {
     opacity: 0, scale: 0.86, duration: 0.45, stagger: 0.07, ease: "back.out(1.5)",
     scrollTrigger: { trigger: ".io-skills__pills", start: "top 84%" },
-  });
-
-  /* ── Metrics — stagger then count-up ── */
-  gsap.from(".io-metric", {
-    opacity: 0, y: 36, duration: 0.65, stagger: 0.12, ease: "power3.out",
-    scrollTrigger: { trigger: ".io-metrics-grid", start: "top 78%" },
-  });
-
-  /* A1 — count-up fires once per card when it enters the viewport.
-     HTML already shows the true value as a fallback for no-JS. */
-  document.querySelectorAll(".io-metric[data-metric-value]").forEach(card => {
-    const targetVal = parseInt(card.dataset.metricValue, 10);
-    const numEl = card.querySelector(".io-metric__num");
-    if (!numEl) return;
-
-    ScrollTrigger.create({
-      trigger: card, start: "top 84%", once: true,
-      onEnter() {
-        const counter = { val: 0 };
-        numEl.textContent = "0";
-        gsap.to(counter, {
-          val: targetVal, duration: 1.8, ease: "power3.out",
-          onUpdate() { numEl.textContent = Math.round(counter.val).toLocaleString(); },
-        });
-      },
-    });
   });
 
   /* ── Contact ── */
@@ -396,7 +338,6 @@ function initCursor() {
     ".io-nav__toggle",
     ".io-btn",
     "button.io-case__cta",
-    ".io-project",
     ".io-contact__link",
     ".io-footer__rail a",
   ].join(", ");
@@ -440,7 +381,7 @@ function initCardGlow() {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  document.querySelectorAll(".io-case, .io-project").forEach(card => {
+  document.querySelectorAll(".io-case").forEach(card => {
     card.addEventListener("mousemove", e => {
       const r = card.getBoundingClientRect();
       card.style.setProperty("--gx", `${e.clientX - r.left}px`);
