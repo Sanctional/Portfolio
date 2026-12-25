@@ -1083,6 +1083,7 @@ All pushed live with Ivan's explicit go-ahead each time. Commits: `7a2e766`, `93
 - CV PDF replaced with the 25 Dec 2026 version (wording corrections, BCG X simulation added).
 - 2026-12-26: new first screen. Headline "Operations Manager moving into data analytics", short proof line, and a static SVG line chart (`.io-chart`) of BTO launch prices with a yearly table. Page descriptions updated to match. Podcast entry reworded.
 - 2026-12-26: lead-alert case study is now a full-width featured card (`.io-case--feature`) with a five-step flow (`.io-flow`) and Before / Now / My part.
+- 2026-12-26: coursework cards show a small real chart (`.io-mini`, `.io-bars`) and a visible GitHub link. Card click handler ignores links.
 - Checked at 375 / 1024 / 1440: no sideways scroll, all 7 pop-ups open and close, no console errors.
 
 ---

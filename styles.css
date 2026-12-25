@@ -1159,6 +1159,25 @@ main { counter-reset: section; overflow-x: clip; } /* clip: the contact panel wa
   .io-flow__facts { grid-template-columns: 1fr; gap: 16px; }
 }
 
+/* Small charts on the coursework cards */
+.io-mini { margin: 0 0 var(--space-5); display: flex; flex-direction: column; }
+@media (min-width: 881px) { .io-mini { min-height: 292px; } }
+.io-mini figcaption { display: grid; gap: 4px; margin-bottom: 14px; }
+.io-mini figcaption strong { font-size: 15px; line-height: 1.35; font-weight: var(--fw-semi); color: var(--fg-0); text-wrap: balance; }
+.io-mini figcaption span, .io-mini p { font-size: 12px; line-height: 1.5; color: var(--fg-1); }
+.io-mini p { margin: 0; padding-top: 14px; }
+.io-mini svg { display: block; width: 100%; height: auto; }
+.io-mini svg text { font: 500 11px var(--font-body); fill: var(--fg-1); }
+.io-mini svg line { stroke: var(--line-2); }
+.io-mini svg circle { fill: #3987E5; fill-opacity: 0.75; stroke: var(--bg-1); stroke-width: 1; }
+.io-bars { margin: auto 0; display: grid; gap: 16px; font-size: 13px; }
+.io-bars div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.io-bars dt { color: var(--fg-1); }
+.io-bars dd { margin: 0; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-bars span { grid-column: 1 / -1; height: 12px; border-radius: 0 4px 4px 0; background: #6B7280; }
+.io-bars .is-key span { background: #E5484D; }
+.io-case a.io-case__more { margin-top: calc(-1 * var(--space-2)); border-top: 0; padding: var(--space-2) 0; }
+
 /* ===== CASE STUDY — metric highlight & CTA button reset ===== */
 button.io-case__more { background: none; border: none; border-top: 1px solid var(--line-1); padding: var(--space-3) 0 0; cursor: pointer; }
 .io-case__metric {
