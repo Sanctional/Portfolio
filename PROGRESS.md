@@ -1076,7 +1076,7 @@ All pushed live with Ivan's explicit go-ahead each time. Commits: `7a2e766`, `93
 ## Phase 29 — Clean-up (2026-12-25)
 
 - Removed the hero dashboard card, "What I do" strip, process flow and "By the numbers" sections, with their CSS and JS.
-- Projects cards replaced by a five-line "Also did" list (`.io-also`); `#projects` kept so the menu link works.
+- Projects cards replaced by a six-entry "Operations projects" list (`.io-works`): role, what was done, result. `#projects` kept so the menu link works.
 - Case-study wording tidied to match Ivan's content decisions.
 - New `--accent-text` (#F87171) for small text and icons; crimson stays for buttons, borders and backgrounds.
 - `main { overflow-x: clip }`: the contact rail starts 32px to the right before its entrance animation, which widened the page on phones.
