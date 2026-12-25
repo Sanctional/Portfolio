@@ -230,17 +230,25 @@
         <div class="io-cases">
 
           <!-- ╔═══ PROJECT BLOCK: lms ═══════════════════════════════════ -->
-          <article class="io-case" data-modal="modal-lms">
+          <article class="io-case io-case--feature" data-modal="modal-lms">
             <div class="io-case__eyebrow">
               <span class="io-eyebrow io-eyebrow--accent io-case__num">CASE STUDY</span>
               <span class="io-mono io-case__tag">· AUTOMATION · LEAD MANAGEMENT</span>
             </div>
             <h3 class="io-case__title">Lead Notification &amp; Data Pipeline Automation</h3>
-            <div class="io-case__metric">
-              <span class="io-case__metric-num">15–30min</span>
-              <span class="io-case__metric-label">for a new lead to reach the sales team</span>
-            </div>
-            <p class="io-case__blurb">Extended and customised a Google Apps Script pipeline that pulls Facebook leads into a live sheet, deduplicates them, and pushes instant Telegram alerts to sales teams.</p>
+            <p class="io-case__blurb">Gets new Facebook leads to gym sales teams without anyone having to check for them.</p>
+            <ol class="io-flow">
+              <li class="io-flow__step"><i data-lucide="file-text" aria-hidden="true"></i><strong>New lead</strong><span>Someone fills in a Facebook lead form.</span></li>
+              <li class="io-flow__step"><i data-lucide="refresh-cw" aria-hidden="true"></i><strong>Collected</strong><span>A script checks every 15–30 minutes and adds the lead to the client’s sheet.</span></li>
+              <li class="io-flow__step"><i data-lucide="copy-x" aria-hidden="true"></i><strong>Duplicates removed</strong><span>Each Lead ID is kept only once.</span></li>
+              <li class="io-flow__step"><i data-lucide="wrench" aria-hidden="true"></i><strong>Gaps repaired</strong><span>Missing details are picked up and fixed.</span></li>
+              <li class="io-flow__step"><i data-lucide="send" aria-hidden="true"></i><strong>Team alerted</strong><span>A Telegram message goes to that client’s sales team.</span></li>
+            </ol>
+            <dl class="io-flow__facts">
+              <div><dt>Before</dt><dd>Leads were checked by hand, and were often missed or handled twice.</dd></div>
+              <div><dt>Now</dt><dd>A new lead reaches the sales team within about 15–30 minutes.</dd></div>
+              <div><dt>My part</dt><dd>I took an existing script, decided what to add, tested it, set it up for each client and fix it when something breaks. AI helps me write the code.</dd></div>
+            </dl>
             <div class="io-case__row">
               <div class="io-case__tools">
                 <span class="io-pill io-pill--sm">Google Apps Script</span>
@@ -267,7 +275,7 @@
               <div class="io-modal__body">
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Multiple boutique fitness studio clients generated leads through Facebook Lead Ads but had no reliable way to see or act on them quickly.</p></div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Leads were checked manually, often missed or double-handled, with no single source of truth and no instant alert when a new one came in.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Studied an existing Google Apps Script codebase, then independently extended and customised it per client: added deduplication by Lead ID, self-healing for missing data fields, and real-time Telegram Bot API notifications to each client's sales team on a time-based trigger.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Studied an existing Google Apps Script codebase, then extended and customised it per client with AI-assisted coding: added deduplication by Lead ID, self-healing for missing data fields, and Telegram Bot API notifications to each client's sales team on a time-based trigger.</p></div>
                 <div class="io-modal__meta">
                   <div class="io-modal__meta-col">
                     <span class="io-eyebrow io-eyebrow--neutral">Tools</span>

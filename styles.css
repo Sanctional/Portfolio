@@ -1137,6 +1137,28 @@ main { counter-reset: section; overflow-x: clip; } /* clip: the contact panel wa
 }
 .io-case__num::after { content: " ]"; }
 
+/* Featured case study: full-width card with a step-by-step flow */
+.io-case--feature { grid-column: 1 / -1; padding: var(--space-8); }
+.io-case--feature .io-case__title { font-size: 24px; min-height: 0; }
+.io-case--feature .io-case__blurb { font-size: 16px; margin-bottom: var(--space-8); }
+.io-case--feature .io-case__tools { min-height: 0; }
+.io-flow { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.io-flow__step { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; background: var(--bg-0); border: 1px solid var(--line-2); border-radius: 10px; font-size: 14px; line-height: 1.5; color: var(--fg-1); }
+.io-flow__step strong { font-size: 15px; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-flow__step svg { width: 20px; height: 20px; color: var(--accent-text); }
+.io-flow__step:not(:last-child)::after { content: "\2192"; position: absolute; top: 50%; right: -28px; width: 28px; text-align: center; transform: translateY(-50%); font-size: 18px; color: var(--fg-1); }
+.io-flow__facts { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 28px; margin: 0 0 var(--space-6); font-size: 14px; line-height: 1.6; }
+.io-flow__facts dt { margin-bottom: 4px; font-weight: var(--fw-semi); color: var(--fg-0); }
+.io-flow__facts dd { margin: 0; color: var(--fg-1); }
+@media (max-width: 1080px) {
+  .io-case--feature { padding: var(--space-6); }
+  .io-flow { grid-template-columns: 1fr; }
+  .io-flow__step { display: grid; grid-template-columns: 20px 1fr; gap: 2px 14px; }
+  .io-flow__step svg { grid-row: 1 / 3; margin-top: 2px; }
+  .io-flow__step:not(:last-child)::after { content: "\2193"; top: auto; bottom: -28px; right: 0; width: 100%; height: 28px; line-height: 28px; transform: none; }
+  .io-flow__facts { grid-template-columns: 1fr; gap: 16px; }
+}
+
 /* ===== CASE STUDY — metric highlight & CTA button reset ===== */
 button.io-case__more { background: none; border: none; border-top: 1px solid var(--line-1); padding: var(--space-3) 0 0; cursor: pointer; }
 .io-case__metric {
