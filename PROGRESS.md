@@ -1055,6 +1055,36 @@ Pushed together: the hero fix and the council-folder removal, in one commit.
 
 ---
 
+## Phase 28 — GA4, Full-Screen Menu, Gradient Buttons, Wide-Screen Scaling, Aurora, Card Standardisation, Marquee (2026-09-13 – 2026-10-11)
+
+All pushed live with Ivan's explicit go-ahead each time. Commits: `7a2e766`, `939f7f5`, `cce86f6`, `693121e`.
+
+- **GA4 tracking (`7a2e766`):** added the gtag.js snippet (measurement ID `G-F6YNC70592`) to `index.html`. The GA4 property existed but the live site had no tracking code. CV downloads are tracked automatically (Enhanced Measurement `file_download`) because the CV links are plain `<a href="...pdf" download>`.
+- **Full-screen menu (`939f7f5`):** slim header (brand, Download CV, hamburger) plus a full-screen crimson panel (GSAP clip-path wipe, staggered reveal, focus trap, Escape, `inert` when closed, scroll lock). Big links Work / Projects / About / Contact roll per-letter to alternate labels (Case Studies / Operations / The Journey / Let's Connect) on hover or keyboard focus; touch devices see the original labels only. IO logo scrolls to top.
+- **Gradient buttons:** 21st.dev gradient button ported to plain CSS with `@property` (crimson `.io-btn--primary`, grey `.io-btn--secondary`), reduced-motion safe.
+- **Wide screens:** CSS `zoom` tiers (1.2 / 1.35 / 1.7 / 2 at 2200 / 2560 / 3200 / 3840px) on nav, main, footer and menu; 1080p and below unchanged. `vh` rules inside zoomed elements divide by `--zoom` (modal); cursor and anchor offset scale too.
+- **A11y:** `--fg-2` contrast raised to #8B94A3, 10px text raised to 12px, 44px touch targets, global `:focus-visible` ring. Trailing full stops removed from all headings including the hero.
+- **Aurora background (`cce86f6`, rebuilt in `693121e`):** crimson port of the 21st.dev Aurora Background, fixed behind translucent sections. First version animated `background-position` under blur and `mix-blend-mode` and made scrolling stutter. Rebuilt as a transform-only drift with no blur or blend, plus a static crimson glow; film-grain overlay also lost its blend mode. Ivan confirmed smooth scrolling.
+- **Cards (`cce86f6`):** Case Studies, Projects and Skills standardised so titles, metrics, descriptions, tags and CTA sit at identical offsets; fonts reduced. Projects is a fixed 4/2/1 column grid. Skills cards all 126px tall; Practice pills are equal-width stacked bars.
+- **"What I do" strip:** expanded from 3 to 8 capabilities (copy drawn only from work already on the site), right-to-left auto-scrolling marquee, hover pauses, clones appended in script.js for a seamless loop, reduced-motion falls back to a swipeable row.
+- **Phone check (2026-10-17):** at 360 / 390 / 430 / 768 no page-level horizontal overflow; case cards, projects (1 col), skills (1 col), pills and marquee cards all fit. Only decorative hero elements (`io-hv__glow`, `io-hv__float-pill` at 360) poke slightly past the edge, clipped, pre-existing. Contact-form "offset" seen in measurement was the GSAP entrance animation mid-flight, not layout.
+
+**Not done:** `og:image` is still a relative path and has no width/height meta (Ivan chose to leave it); the new image Ivan made is for LinkedIn Featured, not the site.
+
+---
+
+## Phase 29 — Clean-up (2026-12-25)
+
+- Removed the hero dashboard card, "What I do" strip, process flow and "By the numbers" sections, with their CSS and JS.
+- Projects cards replaced by a five-line "Also did" list (`.io-also`); `#projects` kept so the menu link works.
+- Case-study wording tidied to match Ivan's content decisions.
+- New `--accent-text` (#F87171) for small text and icons; crimson stays for buttons, borders and backgrounds.
+- `main { overflow-x: clip }`: the contact rail starts 32px to the right before its entrance animation, which widened the page on phones.
+- CV PDF replaced with the 25 Dec 2026 version (wording corrections, BCG X simulation added).
+- Checked at 375 / 1024 / 1440: no sideways scroll, all 7 pop-ups open and close, no console errors.
+
+---
+
 ## Architectural Decisions to Preserve
 
 - GSAP owns all card `transform` — never add CSS `transform` on `.io-case:hover` or `.io-project:hover`; it will conflict with GSAP's `y` property
