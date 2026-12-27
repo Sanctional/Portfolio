@@ -286,7 +286,7 @@
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Impact</span>
                   <ul class="io-impact">
                     <li><i data-lucide="check"></i><span>Eliminated manual Facebook polling and duplicate lead handling</span></li>
-                    <li><i data-lucide="check"></i><span>Sales teams alerted within minutes of a new lead instead of manual checks</span></li>
+                    <li><i data-lucide="check"></i><span>Sales teams alerted within about 15–30 minutes of a new lead instead of manual checks</span></li>
                     <li><i data-lucide="check"></i><span>Running continuously in production since deployment</span></li>
                   </ul>
                 </div>
@@ -353,14 +353,6 @@
           </div>
           <!-- ╚═══ /dashboard ═══════════════════════════════════════════ -->
 
-          <!-- ══════ RESTRUCTURED (per Ivan's direction) ══════
-               Team Axis work restored (real work experience, kept) but merged: the 4
-               original cards collapse into 2. Coursework HDB analysis + BTO hypothesis
-               test merged into 1 (same underlying dataset). Every coursework card's tag
-               line explicitly says "COURSEWORK" so it never reads as blended with
-               professional work experience. Net: 2 Strategym + 2 merged Team Axis +
-               3 coursework = 7 case studies. Still local-only, draft.
-               ═══════════════════════════════════════════════════════════════ -->
 
           <!-- ╔═══ PROJECT BLOCK: audit ═════════════════════════════════ -->
           <article class="io-case" data-modal="modal-audit">
@@ -618,7 +610,7 @@
               <div class="io-modal__body">
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Context</span><p>Completed individually for the Introduction to Programming for Data Science module (Specialist Diploma in Data Science, Data Engineering, Singapore Polytechnic) — pandas, matplotlib, seaborn, SQLAlchemy, and a local PostgreSQL database, live-fetching data directly from data.gov.sg's REST API rather than downloaded CSVs.</p></div>
                 <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Problem</span><p>Three labour-market datasets — quarterly unemployment (1992–2026), annual employment by sector (2001–2025), and labour force status by age (1991–2025) — needed reshaping from wide to long format, merging, and writing to a real relational database, while every headline claim in the final analysis had to hold up under independent scrutiny.</p></div>
-                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built the full pipeline — live pagination against the data.gov.sg REST API, pd.melt() to reshape wide sector data, pd.to_numeric(errors='coerce') for type coercion, and a SQLAlchemy write/read round-trip to PostgreSQL, independently verified via psql. Ran an independent review pass against the actual notebook code, which surfaced 5 real issues before submission — including a false sub-sector-sum claim, headline percentages with no computed code behind them, and a database exception-handling gap — all fixed and reverified against fresh live data.</p></div>
+                <div class="io-modal__block"><span class="io-eyebrow io-eyebrow--neutral">Solution</span><p>Built the full pipeline — live pagination against the data.gov.sg REST API, pd.melt() to reshape wide sector data, pd.to_numeric(errors='coerce') for type coercion, and a SQLAlchemy write/read round-trip to PostgreSQL, independently verified via psql. Ran an AI-assisted review against the actual notebook code, which surfaced 5 real issues before submission — including a false sub-sector-sum claim, headline percentages with no computed code behind them, and a database exception-handling gap — all fixed and reverified against fresh live data.</p></div>
                 <div class="io-modal__meta">
                   <div class="io-modal__meta-col">
                     <span class="io-eyebrow io-eyebrow--neutral">Tools</span>
@@ -631,7 +623,7 @@
                     <li><i data-lucide="check"></i><span>Total employment growth verified via computed code, not just cited: 2.17M (2001) → 4.12M (2025), +90%</span></li>
                     <li><i data-lucide="check"></i><span>Caught and fixed a false claim: Services sub-sector totals only reconcile with the sector total from 2004 onward, not earlier years</span></li>
                     <li><i data-lucide="check"></i><span>Fixed a real exception-handling gap: PostgreSQL errors raised through pandas aren't caught by a bare SQLAlchemyError clause</span></li>
-                    <li><i data-lucide="check"></i><span>All 5 issues caught before submission — independent review built into the process, not bolted on afterward</span></li>
+                    <li><i data-lucide="check"></i><span>All 5 issues caught before submission — the AI-assisted review was part of the process, not added afterwards</span></li>
                   </ul>
                 </div>
                 <div class="io-modal__block">

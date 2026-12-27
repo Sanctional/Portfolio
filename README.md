@@ -1,19 +1,16 @@
 # Ivan Ong Portfolio
 
-Personal portfolio website for Ivan Ong, showcasing my transition from operations and programme coordination into data operations, operations analytics, and workflow optimisation.
+Portfolio website of Ivan Ong, an Operations Manager in Singapore moving into data analytics.
 
 ## Live Portfolio
 
 View the website here: https://sanctional.github.io/Portfolio/
 
-## Focus Areas
+## What is on the site
 
-- Data Operations
-- Operations Analytics
-- Workflow Optimisation
-- Reporting & Dashboards
-- Process Improvement
-- Stakeholder Coordination
+- Case studies from Strategym and Team Axis: lead alerts, a sales dashboard, audit scheduling and data cleaning. Details are anonymised and figures are estimates.
+- Operations projects: podcast production, client sales launches, payment checks, reporting and rostering.
+- Coursework from the Specialist Diploma in Data Science (Data Engineering), Singapore Polytechnic, using public datasets. The notebooks are in [data-science-case-studies](https://github.com/Sanctional/data-science-case-studies).
 
 ## Built With
 
@@ -21,18 +18,6 @@ View the website here: https://sanctional.github.io/Portfolio/
 - CSS
 - JavaScript
 - GitHub Pages
-
-## About
-
-This portfolio highlights my experience in programme coordination, audit tracking, scheduling workflows, operational reporting, data validation, and process improvement.
-
-The website is designed to support applications for roles such as:
-
-- Data Operations Analyst
-- Operations Analyst
-- Data Ops Coordinator
-- Programme Manager
-- Operations Manager
 
 ## Contact
 
