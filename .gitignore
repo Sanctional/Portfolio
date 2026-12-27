@@ -47,3 +47,7 @@ project-backup/
 *service-account*.json
 *serviceaccount*.json
 *.code-workspace
+
+# Private working notes: keep out of this public repo
+PROGRESS.md
+council/
