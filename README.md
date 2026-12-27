@@ -1,6 +1,6 @@
 # Ivan Ong Portfolio
 
-Portfolio website of Ivan Ong, an Operations Manager in Singapore moving into data analytics.
+Portfolio website of Ivan Ong, an Operations Manager in Singapore who builds the dashboards and automations teams run on.
 
 ## Live Portfolio
 
